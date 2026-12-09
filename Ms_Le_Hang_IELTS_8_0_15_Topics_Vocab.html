@@ -1,0 +1,1533 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IELTS 8.0 Vocabulary Mastery | Ms Lê Hằng English 8.0</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-main: #fff5f8;
+    --bg-sidebar: #ffeaf1;
+    --bg-card: rgba(255, 255, 255, 0.92);
+    --pink-primary: #e84a7f;
+    --pink-dark: #be185d;
+    --pink-soft: #fbcfe8;
+    --pink-light: #fdf2f8;
+    --pink-border: #f9a8d4;
+    --text-main: #3b1d2a;
+    --text-muted: #7a4b60;
+    --accent-speaking: #0284c7;
+    --accent-speaking-bg: #f0f9ff;
+    --accent-writing: #7c3aed;
+    --accent-writing-bg: #f5f3ff;
+    --success: #059669;
+    --success-bg: #ecfdf5;
+    --danger: #dc2626;
+    --danger-bg: #fef2f2;
+    --shadow-soft: 0 10px 28px rgba(232, 74, 127, 0.12);
+    --shadow-card: 0 6px 20px rgba(190, 24, 93, 0.08);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    display: flex;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* SIDEBAR */
+  .sidebar {
+    width: 310px;
+    background: linear-gradient(180deg, #ffe4ee 0%, #ffd6e6 100%);
+    border-right: 2px solid var(--pink-border);
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    z-index: 100;
+    transition: transform 0.3s ease;
+    box-shadow: 4px 0 20px rgba(232, 74, 127, 0.08);
+  }
+
+  .brand-box {
+    padding: 20px 18px 16px;
+    background: linear-gradient(135deg, #ff759f 0%, #e84a7f 100%);
+    color: white;
+    text-align: center;
+    border-bottom: 2px solid #f472b6;
+  }
+
+  .brand-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.22);
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    margin-bottom: 6px;
+    text-transform: uppercase;
+  }
+
+  .brand-title {
+    font-family: 'Quicksand', sans-serif;
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 1.25;
+  }
+
+  .brand-author {
+    font-size: 12.5px;
+    margin-top: 5px;
+    opacity: 0.95;
+    font-weight: 600;
+    background: rgba(255,255,255,0.18);
+    display: inline-block;
+    padding: 3px 12px;
+    border-radius: 12px;
+  }
+
+  .global-stats {
+    padding: 12px 16px;
+    background: rgba(255, 255, 255, 0.7);
+    border-bottom: 1px dashed var(--pink-border);
+    font-size: 12.5px;
+  }
+
+  .stat-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+    font-weight: 600;
+  }
+
+  .progress-track {
+    width: 100%;
+    height: 8px;
+    background: #fbcfe8;
+    border-radius: 99px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #f43f5e, #ec4899);
+    width: 0%;
+    transition: width 0.4s ease;
+    border-radius: 99px;
+  }
+
+  .topic-list {
+    flex: 1;
+    overflow-y: auto;
+    padding: 10px 10px 24px;
+  }
+
+  .topic-list::-webkit-scrollbar {
+    width: 6px;
+  }
+  .topic-list::-webkit-scrollbar-thumb {
+    background: #f472b6;
+    border-radius: 99px;
+  }
+
+  .topic-btn {
+    width: 100%;
+    text-align: left;
+    background: rgba(255, 255, 255, 0.65);
+    border: 1.5px solid transparent;
+    border-radius: 14px;
+    padding: 10px 12px;
+    margin-bottom: 7px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.2s ease;
+    color: var(--text-main);
+  }
+
+  .topic-btn:hover {
+    background: #ffffff;
+    border-color: var(--pink-border);
+    transform: translateX(3px);
+  }
+
+  .topic-btn.active {
+    background: #ffffff;
+    border-color: var(--pink-primary);
+    box-shadow: 0 4px 14px rgba(232, 74, 127, 0.18);
+  }
+
+  .topic-icon {
+    font-size: 20px;
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: var(--pink-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .topic-btn.active .topic-icon {
+    background: linear-gradient(135deg, #ff8fa3, #e84a7f);
+    color: white;
+  }
+
+  .topic-info {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .topic-unit {
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--pink-primary);
+    letter-spacing: 0.5px;
+  }
+
+  .topic-name {
+    font-family: 'Quicksand', sans-serif;
+    font-size: 13.5px;
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .topic-count {
+    font-size: 11px;
+    font-weight: 700;
+    background: var(--pink-soft);
+    color: var(--pink-dark);
+    padding: 2px 7px;
+    border-radius: 99px;
+  }
+
+  /* MAIN CONTENT */
+  .main-wrapper {
+    margin-left: 310px;
+    flex: 1;
+    min-height: 100vh;
+    position: relative;
+    transition: background 0.4s ease;
+  }
+
+  /* Dynamic SVG Illustration Background Layer per Topic */
+  .topic-bg-art {
+    position: fixed;
+    top: 0;
+    left: 310px;
+    right: 0;
+    bottom: 0;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.42;
+    overflow: hidden;
+  }
+
+  .content-container {
+    position: relative;
+    z-index: 1;
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 24px 28px 60px;
+  }
+
+  /* HERO BANNER FOR TOPIC */
+  .topic-hero {
+    background: linear-gradient(135deg, rgba(255,255,255,0.95) 0%, rgba(255,235,243,0.92) 100%);
+    border: 2px solid var(--pink-border);
+    border-radius: 22px;
+    padding: 22px 26px;
+    margin-bottom: 20px;
+    box-shadow: var(--shadow-soft);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    backdrop-filter: blur(8px);
+  }
+
+  .hero-left {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .hero-emoji {
+    width: 64px;
+    height: 64px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, #ff85a1, #e84a7f);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+    box-shadow: 0 8px 18px rgba(232, 74, 127, 0.25);
+    flex-shrink: 0;
+  }
+
+  .hero-unit-tag {
+    display: inline-block;
+    background: var(--pink-primary);
+    color: white;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 8px;
+    margin-bottom: 4px;
+  }
+
+  .hero-title {
+    font-family: 'Quicksand', sans-serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--pink-dark);
+  }
+
+  .hero-subtitle {
+    font-size: 14px;
+    color: var(--text-muted);
+    margin-top: 2px;
+    font-weight: 500;
+  }
+
+  .hero-right {
+    text-align: right;
+  }
+
+  .creator-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #fff0f6;
+    border: 1.5px solid #f472b6;
+    color: #be185d;
+    padding: 6px 14px;
+    border-radius: 99px;
+    font-size: 12.5px;
+    font-weight: 700;
+  }
+
+  /* STUDY TOOLBAR */
+  .study-toolbar {
+    background: rgba(255, 255, 255, 0.92);
+    border: 1.5px solid var(--pink-border);
+    border-radius: 16px;
+    padding: 12px 16px;
+    margin-bottom: 22px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: var(--shadow-card);
+    backdrop-filter: blur(6px);
+  }
+
+  .toolbar-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .search-input {
+    padding: 8px 14px;
+    border-radius: 10px;
+    border: 1.5px solid var(--pink-border);
+    background: var(--pink-light);
+    font-family: inherit;
+    font-size: 13.5px;
+    color: var(--text-main);
+    width: 210px;
+    outline: none;
+  }
+
+  .search-input:focus {
+    border-color: var(--pink-primary);
+    background: #fff;
+  }
+
+  .tool-btn {
+    padding: 8px 13px;
+    border-radius: 10px;
+    border: 1.5px solid var(--pink-border);
+    background: #fff;
+    color: var(--text-main);
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.2s;
+  }
+
+  .tool-btn:hover {
+    background: var(--pink-light);
+    border-color: var(--pink-primary);
+  }
+
+  .tool-btn.active-mode {
+    background: var(--pink-primary);
+    color: white;
+    border-color: var(--pink-primary);
+  }
+
+  /* VOCAB CARDS */
+  .vocab-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .vocab-card {
+    background: var(--bg-card);
+    border: 1.5px solid #fbcfe8;
+    border-radius: 18px;
+    padding: 18px 22px;
+    box-shadow: var(--shadow-card);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    position: relative;
+    backdrop-filter: blur(6px);
+  }
+
+  .vocab-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(232, 74, 127, 0.14);
+    border-color: #f472b6;
+  }
+
+  .vocab-card.mastered {
+    border-left: 6px solid var(--success);
+    background: rgba(248, 255, 252, 0.95);
+  }
+
+  .card-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  .word-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .word-index {
+    background: linear-gradient(135deg, #ff8fa3, #e84a7f);
+    color: white;
+    font-weight: 700;
+    font-size: 12px;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .word-phrase {
+    font-family: 'Quicksand', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: #9d174d;
+  }
+
+  .pos-badge {
+    background: #fce7f3;
+    color: #be185d;
+    border: 1px solid #f9a8d4;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 99px;
+  }
+
+  .card-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .audio-btn {
+    background: linear-gradient(135deg, #ff759f, #e84a7f);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 7px 13px;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    box-shadow: 0 3px 10px rgba(232, 74, 127, 0.25);
+    transition: transform 0.15s;
+  }
+
+  .audio-btn:hover {
+    transform: scale(1.04);
+  }
+
+  .audio-btn.slow-btn {
+    background: #fff0f6;
+    color: #be185d;
+    border: 1.5px solid #f472b6;
+    box-shadow: none;
+  }
+
+  .master-btn {
+    background: #fff;
+    border: 1.5px solid #cbd5e1;
+    color: #64748b;
+    border-radius: 10px;
+    padding: 7px 11px;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .master-btn.is-mastered {
+    background: var(--success-bg);
+    border-color: var(--success);
+    color: var(--success);
+  }
+
+  .meaning-box {
+    background: #fff5f8;
+    border-left: 4px solid #f472b6;
+    padding: 9px 14px;
+    border-radius: 0 10px 10px 0;
+    margin-bottom: 12px;
+    font-size: 15px;
+    font-weight: 600;
+    color: #4a152c;
+    transition: filter 0.25s;
+  }
+
+  .hide-meaning .meaning-box {
+    filter: blur(6px);
+    user-select: none;
+    cursor: pointer;
+  }
+  .hide-meaning .meaning-box:hover {
+    filter: blur(0);
+  }
+
+  .hide-word .word-phrase {
+    filter: blur(7px);
+    user-select: none;
+    cursor: pointer;
+  }
+  .hide-word .word-phrase:hover {
+    filter: blur(0);
+  }
+
+  .examples-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  @media (max-width: 860px) {
+    .examples-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .ex-box {
+    padding: 11px 14px;
+    border-radius: 12px;
+    font-size: 13.5px;
+    line-height: 1.55;
+    position: relative;
+  }
+
+  .ex-speaking {
+    background: var(--accent-speaking-bg);
+    border: 1px solid #bae6fd;
+  }
+
+  .ex-writing {
+    background: var(--accent-writing-bg);
+    border: 1px solid #ddd6fe;
+  }
+
+  .ex-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 5px;
+  }
+
+  .ex-tag {
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    padding: 2px 8px;
+    border-radius: 6px;
+  }
+
+  .ex-speaking .ex-tag {
+    background: #e0f2fe;
+    color: #0369a1;
+  }
+
+  .ex-writing .ex-tag {
+    background: #ede9fe;
+    color: #6d28d9;
+  }
+
+  .mini-speak-btn {
+    background: rgba(255,255,255,0.85);
+    border: 1px solid rgba(0,0,0,0.1);
+    border-radius: 6px;
+    padding: 2px 7px;
+    font-size: 11px;
+    cursor: pointer;
+    font-weight: 600;
+    color: #334155;
+  }
+  .mini-speak-btn:hover {
+    background: #fff;
+  }
+
+  /* FLASHCARD MODAL */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(59, 29, 42, 0.55);
+    backdrop-filter: blur(5px);
+    z-index: 999;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+
+  .modal-overlay.open {
+    display: flex;
+  }
+
+  .flashcard-modal {
+    background: #fff5f8;
+    border: 2px solid var(--pink-primary);
+    border-radius: 24px;
+    width: 100%;
+    max-width: 560px;
+    padding: 24px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+    text-align: center;
+  }
+
+  .fc-card {
+    background: white;
+    border: 2px solid var(--pink-border);
+    border-radius: 20px;
+    min-height: 240px;
+    padding: 28px 22px;
+    margin: 16px 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: var(--shadow-soft);
+    transition: transform 0.25s;
+  }
+
+  .fc-card:hover {
+    transform: scale(1.01);
+  }
+
+  /* QUIZLET-STYLE GAME SECTION AT BOTTOM */
+  .quiz-section {
+    margin-top: 34px;
+    background: linear-gradient(135deg, #ffffff 0%, #ffeef5 100%);
+    border: 2.5px solid #f472b6;
+    border-radius: 24px;
+    padding: 26px;
+    box-shadow: 0 14px 35px rgba(232, 74, 127, 0.16);
+  }
+
+  .quiz-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 16px;
+    border-bottom: 2px dashed #fbcfe8;
+    margin-bottom: 20px;
+  }
+
+  .quiz-title {
+    font-family: 'Quicksand', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--pink-dark);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .score-board {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+  }
+
+  .score-pill {
+    background: linear-gradient(135deg, #ff759f, #e84a7f);
+    color: white;
+    font-weight: 700;
+    padding: 7px 16px;
+    border-radius: 99px;
+    font-size: 14px;
+    box-shadow: 0 4px 12px rgba(232, 74, 127, 0.25);
+  }
+
+  .streak-pill {
+    background: #fef3c7;
+    color: #b45309;
+    border: 1.5px solid #fcd34d;
+    font-weight: 700;
+    padding: 6px 13px;
+    border-radius: 99px;
+    font-size: 13px;
+  }
+
+  .quiz-question-box {
+    background: white;
+    border: 1.5px solid #fbcfe8;
+    border-radius: 18px;
+    padding: 22px;
+    text-align: center;
+    margin-bottom: 18px;
+  }
+
+  .quiz-prompt-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    margin-bottom: 8px;
+  }
+
+  .quiz-word {
+    font-family: 'Quicksand', sans-serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--pink-dark);
+    margin-bottom: 8px;
+  }
+
+  .quiz-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  @media (max-width: 700px) {
+    .quiz-options {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .quiz-opt-btn {
+    background: white;
+    border: 2px solid #f9a8d4;
+    border-radius: 14px;
+    padding: 14px 16px;
+    font-family: inherit;
+    font-size: 14.5px;
+    font-weight: 600;
+    color: var(--text-main);
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.18s;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .quiz-opt-btn:hover:not(:disabled) {
+    background: #fdf2f8;
+    border-color: var(--pink-primary);
+    transform: translateY(-2px);
+  }
+
+  .quiz-opt-btn.correct {
+    background: var(--success-bg);
+    border-color: var(--success);
+    color: var(--success);
+    font-weight: 700;
+  }
+
+  .quiz-opt-btn.wrong {
+    background: var(--danger-bg);
+    border-color: var(--danger);
+    color: var(--danger);
+  }
+
+  .opt-letter {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    background: #fce7f3;
+    color: #be185d;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 13px;
+    flex-shrink: 0;
+  }
+
+  .quiz-footer {
+    margin-top: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .next-q-btn {
+    background: linear-gradient(135deg, #ec4899, #be185d);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    padding: 10px 22px;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(190, 24, 93, 0.25);
+  }
+
+  /* MOBILE SIDEBAR TOGGLE */
+  .mobile-menu-btn {
+    display: none;
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 200;
+    background: var(--pink-primary);
+    color: white;
+    border: none;
+    border-radius: 99px;
+    padding: 12px 18px;
+    font-weight: 700;
+    box-shadow: 0 8px 20px rgba(232, 74, 127, 0.4);
+    cursor: pointer;
+  }
+
+  @media (max-width: 960px) {
+    .sidebar {
+      transform: translateX(-100%);
+    }
+    .sidebar.open {
+      transform: translateX(0);
+    }
+    .main-wrapper {
+      margin-left: 0;
+    }
+    .topic-bg-art {
+      left: 0;
+    }
+    .mobile-menu-btn {
+      display: block;
+    }
+  }
+</style>
+</head>
+<body>
+
+  <!-- LEFT SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="brand-box">
+      <div class="brand-badge">IELTS 8.0 Intensive</div>
+      <div class="brand-title">15 Topics Vocabulary</div>
+      <div class="brand-author">👩‍🏫 Ms Lê Hằng English 8.0</div>
+    </div>
+
+    <div class="global-stats">
+      <div class="stat-row">
+        <span>🌸 Tiến độ thuộc từ:</span>
+        <span id="masteredCountText">0 / 262 từ</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="globalProgressFill"></div>
+      </div>
+      <div class="stat-row" style="margin-top:8px; margin-bottom:0;">
+        <span>🏆 Tổng điểm Quizlet:</span>
+        <span id="globalScoreText" style="color:#be185d;">0 điểm</span>
+      </div>
+    </div>
+
+    <div class="topic-list" id="topicList"></div>
+  </aside>
+
+  <button class="mobile-menu-btn" onclick="toggleSidebar()">☰ 15 Topics</button>
+
+  <!-- MAIN AREA -->
+  <main class="main-wrapper" id="mainWrapper">
+    <div class="topic-bg-art" id="topicBgArt"></div>
+
+    <div class="content-container">
+      <!-- HERO HEADER -->
+      <section class="topic-hero" id="topicHero"></section>
+
+      <!-- CONVENIENT MEMORIZATION TOOLBAR -->
+      <section class="study-toolbar">
+        <div class="toolbar-group">
+          <input type="text" class="search-input" id="searchInput" placeholder="🔍 Tìm từ hoặc nghĩa..." oninput="renderVocabList()">
+          <button class="tool-btn" id="btnHideMeaning" onclick="toggleStudyMode('meaning')">🙈 Che nghĩa Việt</button>
+          <button class="tool-btn" id="btnHideWord" onclick="toggleStudyMode('word')">🕵️ Che từ vựng</button>
+          <button class="tool-btn" id="btnUnmasteredOnly" onclick="toggleUnmasteredFilter()">📌 Chưa thuộc</button>
+        </div>
+        <div class="toolbar-group">
+          <button class="tool-btn" onclick="playAllTopicWords()" style="background:#fff0f6; color:#be185d;">🔊 Nghe cả bài (UK)</button>
+          <button class="tool-btn" onclick="openFlashcards()" style="background:linear-gradient(135deg,#ff759f,#e84a7f); color:white; border:none;">🗂️ Học Flashcard</button>
+        </div>
+      </section>
+
+      <!-- VOCABULARY LIST -->
+      <section class="vocab-grid" id="vocabGrid"></section>
+
+      <!-- QUIZLET-STYLE GAME AT BOTTOM -->
+      <section class="quiz-section" id="quizSection"></section>
+    </div>
+  </main>
+
+  <!-- FLASHCARD POPUP MODAL -->
+  <div class="modal-overlay" id="flashcardModal">
+    <div class="flashcard-modal">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <span style="font-weight:700; color:#be185d;" id="fcCounter">Thẻ 1 / 16</span>
+        <button class="tool-btn" onclick="closeFlashcards()">✖ Đóng</button>
+      </div>
+      <div class="fc-card" id="fcCard" onclick="flipFlashcard()">
+        <div id="fcContent"></div>
+      </div>
+      <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
+        <button class="tool-btn" onclick="prevFlashcard()">⬅ Trước</button>
+        <button class="audio-btn" onclick="speakCurrentFlashcard()">🔊 Nghe UK</button>
+        <button class="tool-btn" onclick="flipFlashcard()">🔄 Lật thẻ</button>
+        <button class="tool-btn" onclick="nextFlashcard()">Sau ➡</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+const TOPICS = [{"id": 1, "unit": "UNIT 01", "title": "ON THE MOVE", "subtitle": "Transport & Traffic, Travel & Holidays", "icon": "✈️", "theme_color": "#ff8fa3", "bg_pattern": "travel", "vocab": [["To take the lead", "Verb phrase", "dẫn đầu, đi tiên phong", "When it comes to sustainable urban transit, Scandinavian countries really take the lead with their extensive cycling networks.", "Developed nations must take the lead in subsidizing electric public transport to curb global carbon emissions."], ["To get held up in heavy traffic", "Verb phrase", "bị kẹt cứng trong dòng xe cộ đông đúc", "I missed the opening of the seminar yesterday because I got held up in heavy traffic during rush hour.", "Commuters who frequently get held up in heavy traffic often suffer from chronic stress and reduced workplace productivity."], ["To be jam-packed", "Adjective phrase", "chật cứng, đông nghẹt người/xe", "The subway trains in Hanoi or Ho Chi Minh City would be jam-packed if everyone used them at 8 AM.", "During national holidays, major highways become jam-packed, leading to severe bottlenecks and air pollution."], ["To beat the traffic", "Verb phrase", "đi sớm hoặc đi đường tắt để tránh kẹt xe", "I usually leave my house at 6:30 in the morning just to beat the traffic before the streets get chaotic.", "Implementing flexible working hours allows employees to beat the traffic, thereby alleviating peak-hour congestion."], ["Carpooling", "Noun", "việc đi chung xe ô tô", "Carpooling with my colleagues not only saves me a fortune on petrol but also makes the morning drive way more fun.", "Governments should incentivize carpooling by dedicating express lanes exclusively to vehicles carrying multiple passengers."], ["To commute", "Verb", "di chuyển đi làm/đi học hằng ngày", "I commute about forty minutes each way by motorbike, which gives me time to listen to English podcasts.", "Millions of suburban residents commute daily into city centers, placing immense pressure on aging road infrastructure."], ["To upgrade the public transport system", "Verb phrase", "nâng cấp hệ thống giao thông công cộng", "If the local authorities upgrade the public transport system, I'd gladly leave my scooter at home.", "Investing heavily to upgrade the public transport system is the most viable long-term solution to urban gridlock."], ["To ease traffic flow", "Verb phrase", "giảm ùn tắc, giúp giao thông thông suốt", "Building new flyovers at major intersections has definitely helped to ease traffic flow in my neighborhood.", "Smart traffic lights powered by artificial intelligence can dynamically adjust signal timings to ease traffic flow."], ["To embark on an exciting trip", "Verb phrase", "bắt đầu một chuyến đi thú vị", "Next summer, my best friend and I are going to embark on an exciting trip across Central Vietnam.", "Young adults often embark on an exciting trip abroad after graduation to broaden their perspectives before entering the workforce."], ["To make an arduous journey", "Verb phrase", "thực hiện một hành trình gian nan, vất vả", "To mark my last year of being a student, I successfully made an arduous journey exploring mountainous areas in the North of Vietnam.", "In the past, pilgrims and traders had to make an arduous journey across treacherous terrain to exchange goods."], ["To get away from it all", "Verb phrase", "đi du lịch và nghỉ ngơi, thoát khỏi nhịp sống xô bồ", "After staying at home for too long or working non-stop, I desperately need a chance to get away from it all.", "Eco-tourism resorts in remote areas cater to exhausted urbanites seeking to get away from it all."], ["To enjoy each other's company", "Verb phrase", "thích dành thời gian bên nhau", "I had an amazing trip with my deskmate, who is also my travelmate, since we enjoy each other's company so much.", "Family vacations strengthen domestic bonds precisely because relatives can disconnect from screens and enjoy each other's company."], ["Places of interest", "Noun phrase", "các địa điểm tham quan, danh lam thắng cảnh", "Whenever I visit a new city, I always hire a local guide to show me all the hidden places of interest.", "Preserving historical places of interest not only safeguards cultural heritage but also generates substantial tourism revenue."], ["Holiday of a lifetime", "Noun phrase", "kỳ nghỉ để đời, đáng nhớ nhất trong đời", "Watching the Northern Lights in Iceland was truly a holiday of a lifetime that I will cherish forever.", "With rising disposable incomes, more retirees are able to afford a holiday of a lifetime to distant continents."], ["Local cuisine and specialties", "Noun phrase", "ẩm thực và đặc sản địa phương", "For me, sampling authentic local cuisine and specialties is the absolute highlight of any vacation.", "Promoting local cuisine and specialties enables rural communities to benefit economically from international tourism."], ["Spectacular scenery", "Noun phrase", "phong cảnh ngoạn mục, hùng vĩ", "Ha Long Bay is world-famous for its spectacular scenery of emerald waters and towering limestone islands.", "Strict environmental regulations must be enforced to prevent mass tourism from degrading areas of spectacular scenery."]]}, {"id": 2, "unit": "UNIT 02", "title": "EFFECTIVE COMMUNICATION", "subtitle": "Learning a Language, Day-to-Day Communication", "icon": "💬", "theme_color": "#f472b6", "bg_pattern": "comm", "vocab": [["To become a global citizen", "Verb phrase", "trở thành công dân toàn cầu", "Mastering English has empowered me to connect with peers worldwide and truly become a global citizen.", "Incorporating foreign languages into school curricula equips students with the competencies required to become a global citizen."], ["To sharpen my memory", "Verb phrase", "rèn luyện, cải thiện trí nhớ", "Learning twenty new idioms every week is a fantastic mental workout to sharpen my memory.", "Bilingualism has been scientifically proven to sharpen memory and delay the onset of cognitive decline in old age."], ["To have great exposure to a different culture", "Verb phrase", "có cơ hội tiếp xúc sâu rộng với nền văn hóa khác", "Watching British dramas without subtitles allows me to have great exposure to a different culture right from my bedroom.", "Studying abroad enables young learners to have great exposure to a different culture, fostering tolerance and adaptability."], ["To advance my career", "Verb phrase", "thăng tiến trong sự nghiệp", "Getting an IELTS 8.0 certificate will definitely open doors and help me advance my career in multinational firms.", "Proficiency in a second language is increasingly viewed as an essential asset for professionals aiming to advance their careers."], ["At an early age", "Prepositional phrase", "từ khi còn nhỏ, ở độ tuổi sớm", "I'm grateful that my parents encouraged me to read English storybooks at an early age.", "Children who are introduced to foreign languages at an early age tend to acquire native-like pronunciation more effortlessly."], ["To find the answer to complex problems", "Verb phrase", "tìm ra câu trả lời/giải pháp cho những vấn đề phức tạp", "Reading academic journals in English helps me find the answer to complex problems in my research.", "Cross-border scientific collaboration allows researchers to pool their expertise and find the answer to complex problems."], ["To bring the ease of communication", "Verb phrase", "mang lại sự dễ dàng trong giao tiếp", "Having a common lingua franca like English really brings the ease of communication at international conferences.", "Instant translation applications have brought the ease of communication to international travelers and diplomats alike."], ["To do away with language barrier", "Verb phrase", "xóa bỏ rào cản ngôn ngữ", "My ultimate goal in studying languages is to do away with language barriers whenever I travel overseas.", "Universal language education is crucial if humanity hopes to do away with language barriers and foster global unity."], ["A social butterfly", "Noun phrase", "người hướng ngoại, giao thiệp rộng", "Unlike my shy brother, I'm quite a social butterfly who loves striking up conversations at parties.", "While being a social butterfly is advantageous in public relations, introverted individuals often excel in analytical roles."], ["Public speaking skills", "Noun phrase", "kỹ năng nói trước công chúng", "Joining the university debate club dramatically improved my confidence and public speaking skills.", "Secondary schools should integrate presentation workshops to cultivate students' public speaking skills prior to graduation."], ["To speak your mind", "Verb phrase", "thẳng thắn bày tỏ quan điểm của mình", "I deeply respect friends who aren't afraid to speak their mind constructively rather than gossiping.", "A healthy democratic workplace encourages employees to speak their mind without fear of retribution."], ["The use of body language", "Noun phrase", "việc sử dụng ngôn ngữ cơ thể", "In my opinion, the use of body language like open gestures makes a speaker seem much more trustworthy.", "Effective cross-cultural negotiators must be mindful of the use of body language, as gestures carry varying meanings globally."], ["To maintain a conversation", "Verb phrase", "duy trì cuộc trò chuyện", "Asking open-ended questions is my go-to trick to maintain a conversation with someone I've just met.", "Over-reliance on digital messaging has left many young adults struggling to maintain a conversation face-to-face."], ["To make small talk", "Verb phrase", "trò chuyện xã giao", "Talking about the weather is a classic British way to make small talk while waiting for the bus.", "Although often dismissed as trivial, the ability to make small talk plays a vital role in building professional rapport."], ["To maintain eye-contact", "Verb phrase", "duy trì giao tiếp bằng ánh mắt", "During my speaking test, I made sure to smile and maintain eye-contact with the examiner.", "In Western corporate culture, candidates who fail to maintain eye-contact during interviews may be perceived as lacking confidence."], ["To engage the audience", "Verb phrase", "thu hút, lôi cuốn khán giả", "The lecturer used humor and real-life anecdotes to engage the audience throughout the two-hour talk.", "To engage the audience effectively, modern educators must combine multimedia tools with interactive discussions."]]}, {"id": 3, "unit": "UNIT 03", "title": "THE MODERN WORLD", "subtitle": "Globalization & Urbanization", "icon": "🌐", "theme_color": "#fb7185", "bg_pattern": "modern", "vocab": [["To foster the expansion", "Verb phrase", "thúc đẩy sự mở rộng, phát triển", "High-speed internet has definitely helped to foster the expansion of e-commerce in my hometown.", "Deregulation and tax incentives have been implemented by governments to foster the expansion of multinational enterprises."], ["International merchandise trade", "Noun phrase", "thương mại hàng hóa quốc tế", "Thanks to international merchandise trade, I can easily buy fresh Australian fruit at my local supermarket.", "International merchandise trade stimulates economic growth by enabling nations to specialize in goods where they hold a comparative advantage."], ["Era of prosperity", "Noun phrase", "kỷ nguyên thịnh vượng", "Many economists believe that innovation in green tech will usher in a new era of prosperity.", "Following decades of economic reform, several Asian economies entered an unprecedented era of prosperity."], ["Cutting-edge technology", "Noun phrase", "công nghệ tiên tiến, hiện đại bậc nhất", "I love visiting science museums because you get to try out cutting-edge technology like VR headsets.", "Hospitals equipped with cutting-edge technology can diagnose life-threatening illnesses at far earlier stages."], ["Multilateral trade agreements", "Noun phrase", "các hiệp định thương mại đa phương", "I read in the news that multilateral trade agreements have made imported electronics much more affordable here.", "Multilateral trade agreements reduce tariff barriers and promote peaceful economic interdependence among participating nations."], ["To become closely integrated", "Verb phrase", "trở nên hội nhập chặt chẽ", "Through social media and travel, young people around the world have become closely integrated.", "As global supply chains become closely integrated, an economic downturn in one region rapidly affects markets worldwide."], ["The loss of national identity", "Noun phrase", "sự đánh mất bản sắc dân tộc", "Some elders worry that copying Western fashion trends might lead to the loss of national identity.", "Critics of unchecked globalization argue that cultural homogenization inevitably results in the loss of national identity."], ["Cultural convergence", "Noun phrase", "sự hội tụ, giao thoa văn hóa", "You can see cultural convergence everywhere in Hanoi, from Korean cafes to Italian restaurants.", "While cultural convergence fosters mutual understanding, it can also marginalize indigenous languages and customs."], ["Anti-globalization advocates", "Noun phrase", "những người phản đối toàn cầu hóa", "During my politics class, we debated the arguments raised by anti-globalization advocates regarding local farmers.", "Anti-globalization advocates contend that free trade disproportionately benefits wealthy corporations at the expense of domestic workers."], ["A cut-throat world", "Noun phrase", "một thế giới cạnh tranh khốc liệt", "Graduating nowadays means stepping into a cut-throat world where everyone has impressive qualifications.", "In today's cut-throat world, continuous upskilling is imperative for workers to remain employable."], ["A booming population", "Noun phrase", "dân số bùng nổ, tăng nhanh", "My city struggles with housing shortages largely because of a booming population over the past decade.", "Megacities with a booming population face severe challenges in waste management and healthcare provision."], ["A staggering rate", "Noun phrase", "tốc độ đáng kinh ngạc, chóng mặt", "High-rise apartment blocks are springing up across the suburbs at a staggering rate.", "Urban sprawl is consuming fertile agricultural land at a staggering rate, threatening national food security."], ["An insatiable desire", "Noun phrase", "khao khát vô độ, không bao giờ thỏa mãn", "Modern advertising fuels an insatiable desire for the latest smartphones every single year.", "Humanity's insatiable desire for material consumption is the primary driver behind resource depletion."], ["To put an enormous strain", "Verb phrase", "gây ra áp lực khổng lồ lên", "The sudden influx of tourists during summer puts an enormous strain on local water supplies.", "Rapid rural-to-urban migration puts an enormous strain on public hospitals, schools, and sanitation networks."], ["To provide basic necessities", "Verb phrase", "cung cấp các nhu yếu phẩm cơ bản", "During the lockdown, local volunteers worked tirelessly to provide basic necessities for vulnerable families.", "A primary duty of any municipal government is to provide basic necessities such as clean water and electricity."], ["To find adequate work", "Verb phrase", "tìm được công việc phù hợp, đủ sống", "Many graduates relocate to major cities simply because it's hard to find adequate work in rural provinces.", "Without vocational training programs, rural migrants often struggle to find adequate work in industrialized urban centers."], ["Lack of affordable housing", "Noun phrase", "sự thiếu hụt nhà ở giá rẻ/vừa túi tiền", "The lack of affordable housing forces many young couples to rent tiny studios far from downtown.", "The lack of affordable housing in metropolitan areas exacerbates socio-economic inequality and homelessness."], ["To fall into a dilemma", "Verb phrase", "rơi vào tình thế tiến thoái lưỡng nan", "I recently fell into a dilemma over whether to accept a high-paying job abroad or stay close to my family.", "Policymakers frequently fall into a dilemma when attempting to balance rapid industrial growth with environmental preservation."]]}, {"id": 4, "unit": "UNIT 04", "title": "TECHNOLOGY", "subtitle": "Applications, Internet & Modern Tech", "icon": "💻", "theme_color": "#ec4899", "bg_pattern": "tech", "vocab": [["To do wonders for human life", "Verb phrase", "mang lại điều kỳ diệu/lợi ích to lớn cho cuộc sống con người", "Medical breakthroughs and smart devices have truly done wonders for human life over the past century.", "Automation and artificial intelligence have done wonders for human life by eliminating hazardous manual labor."], ["To get instant access to relevant information", "Verb phrase", "tiếp cận tức thì với thông tin liên quan", "Whenever I'm curious about a historical event, I can get instant access to relevant information on my phone.", "Digital libraries allow university students to get instant access to relevant information, accelerating academic research."], ["To be seen as an indispensable part", "Verb phrase", "được xem là một phần không thể thiếu", "Nowadays, a reliable laptop is seen as an indispensable part of every university student's backpack.", "High-speed broadband is now seen as an indispensable part of modern economic infrastructure."], ["To come in useful", "Verb phrase", "trở nên hữu ích, có ích", "Offline translation apps really come in useful when you're lost in a country without mobile data.", "Basic coding skills increasingly come in useful across non-technical professions such as finance and marketing."], ["Thanks to web search engines", "Prepositional phrase", "nhờ có các công cụ tìm kiếm trên mạng", "Thanks to web search engines, learning how to cook complex dishes at home has become a breeze.", "Thanks to web search engines, self-directed learners can acquire specialized knowledge without attending traditional institutions."], ["To be reluctant to communicate with others", "Verb phrase", "ngần ngại, miễn cưỡng giao tiếp với người khác", "When teenagers spend all day gaming, they often become reluctant to communicate with others in person.", "Excessive immersion in virtual environments can make young individuals reluctant to communicate with others in real-world settings."], ["An internet addict", "Noun phrase", "người nghiện internet", "I used to be a bit of an internet addict, scrolling through short videos until two in the morning.", "Being an internet addict severely impairs an individual's attention span, sleep quality, and academic performance."], ["To be overly dependent on", "Verb phrase", "quá phụ thuộc vào", "I try not to be overly dependent on GPS so that I don't lose my natural sense of direction.", "Society has become overly dependent on digital navigation and calculators, eroding fundamental cognitive abilities."], ["Can't live without", "Verb phrase", "không thể sống thiếu", "Honestly, my noise-canceling headphones are the one gadget I simply can't live without when studying.", "Many modern professionals feel they can't live without smartphones, as work emails are accessible round the clock."], ["The advent of technological devices", "Noun phrase", "sự ra đời của các thiết bị công nghệ", "The advent of technological devices like tablets has completely transformed how I take lecture notes.", "The advent of technological devices has revolutionized distance learning, making education accessible in remote regions."], ["In the foreseeable future", "Prepositional phrase", "trong tương lai gần có thể dự đoán được", "I don't think human teachers will be replaced by robots in the foreseeable future.", "Fossil fuels will likely remain a significant energy source in the foreseeable future until renewable grids mature."], ["To do away with", "Verb phrase", "loại bỏ, bãi bỏ", "Many progressive companies have decided to do away with paper receipts in favor of digital invoices.", "Cloud computing has allowed organizations to do away with bulky physical filing cabinets."], ["A substitution for humans", "Noun phrase", "sự thay thế cho con người", "While AI chatbots are handy, they can never act as a true substitution for humans in psychological counseling.", "Deploying robotics as a substitution for humans on assembly lines boosts precision and reduces workplace injuries."], ["To take away jobs", "Verb phrase", "cướp đi việc làm", "Some factory workers worry that automated machinery will eventually take away jobs in their town.", "Although automation may take away jobs in routine sectors, it simultaneously creates new roles in software engineering."], ["To have no choice", "Verb phrase", "không còn lựa chọn nào khác", "When the pandemic hit, schools had no choice but to shift all classes onto online platforms.", "Traditional brick-and-mortar retailers often have no choice but to establish an online presence to survive."], ["To be left out", "Verb phrase", "bị bỏ rơi, bị đứng ngoài cuộc", "Elderly citizens who don't use smartphones often feel left out when services go completely cashless.", "Without digital literacy training, low-income communities risk being left out of the modern information economy."]]}, {"id": 5, "unit": "UNIT 05", "title": "HISTORY & MUSEUMS", "subtitle": "Historical Events, Heritage & Museums", "icon": "🏛️", "theme_color": "#db2777", "bg_pattern": "history", "vocab": [["A defining moment", "Noun phrase", "khoảnh khắc mang tính bước ngoặt, quyết định", "The reunification of the country in 1975 was undeniably a defining moment in Vietnamese history.", "The invention of the printing press marked a defining moment in the democratization of human knowledge."], ["A crucial milestone", "Noun phrase", "cột mốc quan trọng", "Graduating with honors was a crucial milestone that boosted my confidence enormously.", "Landing humans on the Moon represented a crucial milestone in twentieth-century aerospace engineering."], ["To manifest patriotism", "Verb phrase", "thể hiện lòng yêu nước", "Young people today manifest patriotism not just on national holidays, but by contributing to community projects.", "Citizens can manifest patriotism constructively by preserving cultural heritage and upholding civic responsibilities."], ["To enhance one's understanding", "Verb phrase", "nâng cao sự hiểu biết của ai đó", "Visiting war museums really helped to enhance my understanding of the sacrifices made by previous generations.", "Studying world history enhances one's understanding of contemporary geopolitical conflicts."], ["A vivid confirmation", "Noun phrase", "một minh chứng sống động", "The ancient artifacts displayed in the gallery serve as a vivid confirmation of our ancestors' craftsmanship.", "Archaeological discoveries provide a vivid confirmation of sophisticated trade networks in the ancient world."], ["To defend national sovereignty", "Verb phrase", "bảo vệ chủ quyền quốc gia", "Vietnamese history is filled with inspiring stories of heroes who fought bravely to defend national sovereignty.", "Every independent nation maintains diplomatic and defense capabilities to defend national sovereignty."], ["A well-armed army force", "Noun phrase", "lực lượng quân đội được trang bị vũ khí tối tân", "In historical documentaries, we often see how strategy can defeat even a well-armed army force.", "Historically, empires relied on a well-armed army force to secure borders and deter foreign invasions."], ["The victorious past", "Noun phrase", "quá khứ hào hùng, chiến thắng", "Museums play a vital role in reminding schoolchildren of their nation's victorious past.", "Commemorative monuments celebrate a nation's victorious past while inspiring resilience during modern crises."], ["To take pride in my origin", "Verb phrase", "tự hào về nguồn cội của mình", "Learning traditional folk songs makes me deeply take pride in my origin.", "Preserving indigenous languages enables minority communities to take pride in their origin."], ["The ups and downs", "Noun phrase", "những thăng trầm", "Every country experiences the ups and downs of economic and political change over the centuries.", "Examining the ups and downs of past civilizations teaches modern leaders valuable lessons in governance."], ["The poverty and destitution", "Noun phrase", "sự nghèo đói và bần cùng", "Old black-and-white photographs vividly capture the poverty and destitution people endured during wartime.", "Economic historians analyze the root causes of the poverty and destitution that triggered major social revolutions."], ["To preserve traditional values and identity", "Verb phrase", "bảo tồn các giá trị truyền thống và bản sắc", "Celebrating Lunar New Year with family rituals is how we preserve traditional values and identity.", "State funding for folk arts is essential to preserve traditional values and identity amidst rapid modernization."], ["A well-rounded perspective of life", "Noun phrase", "cái nhìn toàn diện về cuộc sống", "Reading biographies of historical figures gives me a well-rounded perspective of life and leadership.", "Exposure to both humanities and sciences equips students with a well-rounded perspective of life."], ["To depict heroic historical feats", "Verb phrase", "miêu tả những chiến công lịch sử hào hùng", "Many classic Vietnamese poems and paintings depict heroic historical feats against foreign invaders.", "National museums curate exhibitions that depict heroic historical feats to foster civic pride among youth."], ["To pay tribute to", "Verb phrase", "tưởng nhớ, tri ân", "Every July, citizens visit memorials to pay tribute to fallen soldiers.", "Public holidays are often established to pay tribute to pioneers who advanced civil rights and science."], ["To bring history alive", "Verb phrase", "làm cho lịch sử trở nên sống động", "Interactive 3D simulations in modern museums really bring history alive for bored teenagers.", "Incorporating documentary films and virtual reality into classrooms can bring history alive for students."], ["To have a better grasp", "Verb phrase", "nắm bắt, hiểu rõ hơn", "After visiting the Imperial City of Hue, I felt I had a better grasp of royal Vietnamese architecture.", "Analyzing primary historical sources allows scholars to have a better grasp of past societal norms."], ["To have a whale of a time", "Verb phrase", "có khoảng thời gian vô cùng vui vẻ, thú vị", "Our class went on a field trip to the Ethnology Museum yesterday and we had a whale of a time.", "Interactive science centers ensure that visitors of all ages have a whale of a time while learning."]]}, {"id": 6, "unit": "UNIT 06", "title": "WORKING LIFE", "subtitle": "Business, Startups & Employment", "icon": "💼", "theme_color": "#f43f5e", "bg_pattern": "work", "vocab": [["A going concern", "Noun phrase", "doanh nghiệp hoạt động ổn định, sinh lời lâu dài", "It took my uncle three tough years to turn his small coffee shop into a going concern.", "Sound financial management is critical for transforming a fledgling startup into a sustainable going concern."], ["To take off", "Phrasal verb", "cất cánh, phát triển nhanh chóng, thành công", "Her online handmade jewelry business really took off after a famous TikToker reviewed it.", "Demand for electric vehicles began to take off once battery charging infrastructure became widespread."], ["To sprout across the country", "Verb phrase", "mọc lên khắp cả nước", "Bubble tea chains seemed to sprout across the country almost overnight.", "Coworking spaces have sprouted across the country to accommodate the growing number of remote workers."], ["To foster the growth", "Verb phrase", "thúc đẩy sự tăng trưởng", "Mentorship programs in our company really help to foster the growth of junior staff.", "Lowering interest rates is a standard monetary tool used by central banks to foster the growth of small businesses."], ["To facilitate people's life", "Verb phrase", "tạo điều kiện thuận lợi cho cuộc sống của mọi người", "Food delivery apps have massively facilitated people's lives, especially for busy office workers.", "Innovative fintech startups aim to facilitate people's lives by streamlining cross-border payments."], ["To create values for the community", "Verb phrase", "tạo ra giá trị cho cộng đồng", "I want to work for a social enterprise that genuinely creates values for the community.", "Beyond maximizing shareholder profits, modern corporations are expected to create values for the community."], ["To struggle to compete", "Verb phrase", "chật vật để cạnh tranh", "Small family-owned bookstores often struggle to compete with giant online retailers.", "Domestic manufacturers without technological upgrades frequently struggle to compete in globalized markets."], ["To go out of business", "Verb phrase", "phá sản, đóng cửa ngừng kinh doanh", "Sadly, several cafes on my street went out of business during the economic slowdown.", "Companies that fail to adapt to shifting consumer preferences risk going out of business."], ["To simplify the regulatory process", "Verb phrase", "đơn giản hóa quy trình pháp lý/hành chính", "Entrepreneurs are hoping the government will simplify the regulatory process for registering new startups.", "To attract foreign direct investment, developing nations must simplify the regulatory process and combat bureaucracy."], ["Corporate income tax", "Noun phrase", "thuế thu nhập doanh nghiệp", "Lowering corporate income tax can encourage tech companies to set up headquarters locally.", "Governments face a delicate balancing act when setting corporate income tax rates to fund public services without deterring investment."], ["A nine-to-five job", "Noun phrase", "công việc hành chính giờ giấc cố định (9h sáng - 5h chiều)", "I prefer freelancing because a traditional nine-to-five job feels a bit too rigid for my personality.", "While a nine-to-five job offers financial predictability, many millennials prioritize flexible schedules over stability."], ["Until all hours", "Prepositional phrase", "cho đến tận khuya muộn", "During tax season, my accountant friend has to stay at the office working until all hours.", "Expecting employees to work until all hours inevitably leads to burnout and high staff turnover."], ["To find the balance between work and life", "Verb phrase", "tìm sự cân bằng giữa công việc và cuộc sống", "Setting strict boundaries on checking emails after 6 PM helps me find the balance between work and life.", "Progressive employers offer remote work options to help staff find the balance between work and life."], ["To be observed by higher-ups", "Verb phrase", "bị giám sát bởi cấp trên", "I feel slightly nervous when my presentations are observed by higher-ups from headquarters.", "Constant surveillance where staff are observed by higher-ups can erode workplace trust and autonomy."], ["To give me a hard time", "Verb phrase", "gây khó dễ, làm khổ tôi", "My previous manager used to give me a hard time over minor formatting mistakes.", "Micromanagers who routinely give subordinates a hard time stifle creativity and team morale."], ["To take on / To be taken on", "Phrasal verb", "tuyển dụng / được tuyển dụng", "Our marketing department plans to take on three new interns next month.", "Graduates with practical internship experience are far more likely to be taken on by top-tier firms."], ["To make ends meet", "Verb phrase", "kiếm đủ tiền trang trải cuộc sống", "With rent prices soaring, many part-time workers struggle just to make ends meet.", "Minimum wage policies must be adjusted for inflation so full-time workers can make ends meet."], ["My bread and butter", "Idiom / Noun phrase", "nghề kiếm cơm, nguồn thu nhập chính", "Teaching IELTS is my bread and butter, though I also enjoy writing short stories on weekends.", "For coastal communities, sustainable fishing remains their bread and butter across generations."]]}, {"id": 7, "unit": "UNIT 07", "title": "MONEY MATTERS", "subtitle": "Personal Finance, Spending & Economy", "icon": "💳", "theme_color": "#e11d48", "bg_pattern": "money", "vocab": [["To be widely accepted", "Verb phrase", "được chấp nhận rộng rãi", "QR code payments are now widely accepted even at tiny street food stalls in Vietnam.", "Contactless digital wallets have become widely accepted, accelerating the transition toward cashless societies."], ["To make overseas transactions", "Verb phrase", "thực hiện các giao dịch quốc tế/xuyên biên giới", "Having a Visa debit card makes it super convenient to make overseas transactions when booking flights.", "Blockchain technology aims to reduce fees and delays when businesses make overseas transactions."], ["To be eligible for many discounts", "Verb phrase", "đủ điều kiện nhận nhiều ưu đãi/giảm giá", "As a university student, I'm eligible for many discounts on software subscriptions and museum tickets.", "Loyal customers who use digital banking apps are often eligible for many discounts, stimulating retail consumption."], ["The leak of bank account details", "Noun phrase", "sự rò rỉ thông tin tài khoản ngân hàng", "I'm always cautious about clicking suspicious links because I fear the leak of bank account details.", "Financial institutions must invest in robust cybersecurity to prevent the leak of bank account details."], ["The purchasing power", "Noun phrase", "sức mua", "High inflation has noticeably reduced the purchasing power of ordinary families this year.", "When wages fail to keep pace with rising consumer prices, the purchasing power of households declines."], ["To incorporate personal finance education", "Verb phrase", "lồng ghép giáo dục tài chính cá nhân", "I wish my high school had incorporated personal finance education so I'd learned budgeting earlier.", "Governments should incorporate personal finance education into secondary curricula to curb youth indebtedness."], ["To avoid making bad financial decisions", "Verb phrase", "tránh đưa ra các quyết định tài chính sai lầm", "Reading books on investing helped me avoid making bad financial decisions with my first paycheck.", "Financial literacy empowers young adults to avoid making bad financial decisions such as accumulating high-interest credit card debt."], ["To manage personal finances", "Verb phrase", "quản lý tài chính cá nhân", "I use a simple spreadsheet app every Sunday to track expenses and manage personal finances.", "Learning how to manage personal finances effectively is a fundamental life skill for long-term economic independence."], ["To cost an arm and a leg", "Idiom / Verb phrase", "đắt cắt cổ, tốn rất nhiều tiền", "Living in central London would definitely cost an arm and a leg for an international student.", "Private healthcare in developed nations can cost an arm and a leg for uninsured citizens."], ["A rip-off", "Noun", "một món đồ bị bán đắt cắt cổ, sự lừa đảo giá cả", "Paying ten dollars for a tiny bottle of water at the airport felt like a total rip-off.", "Strict consumer protection laws are necessary to shield tourists from businesses charging a rip-off."], ["To tighten my belt", "Idiom / Verb phrase", "thắt lưng buộc bụng, chi tiêu tiết kiệm", "I'm saving up for a new laptop, so I have to tighten my belt and skip dining out this month.", "During periods of economic recession, low-income households are forced to tighten their belts."], ["To save money for a rainy day", "Idiom / Verb phrase", "tiết kiệm tiền phòng khi hữu sự/khó khăn", "My parents always taught me to put aside 20% of my salary to save money for a rainy day.", "Cultivating a habit to save money for a rainy day protects individuals from unexpected medical emergencies."], ["A throw-away society", "Noun phrase", "xã hội tiêu dùng lãng phí (dùng rồi vứt)", "Fast fashion has turned us into a throw-away society where clothes are worn twice and discarded.", "The rise of a throw-away society contributes significantly to overflowing landfills and environmental degradation."], ["To stimulate the economy", "Verb phrase", "kích thích nền kinh tế", "Issuing shopping vouchers was a clever move by the government to stimulate the economy after the crisis.", "Public infrastructure projects are frequently launched to create jobs and stimulate the economy."], ["To live on a low income", "Verb phrase", "sống với mức thu nhập thấp", "It takes incredible discipline to live on a low income in an expensive metropolitan area.", "Subsidized public housing is vital for families who have to live on a low income."], ["To be in the red", "Idiom / Verb phrase", "mắc nợ, thâm hụt tài chính", "After overspending during the holiday sales, my bank account was unfortunately in the red.", "Many small airlines remained in the red for years following global travel restrictions."], ["To set savings goals", "Verb phrase", "đặt ra các mục tiêu tiết kiệm", "Using a banking app to set savings goals keeps me motivated to cook at home.", "Financial advisors recommend that young workers set savings goals early to build a retirement nest egg."], ["To cut back on my spending", "Verb phrase", "cắt giảm chi tiêu", "I decided to cut back on my spending on daily iced lattes and brew coffee at home instead.", "Rising utility bills have compelled many middle-class families to cut back on their spending on leisure."], ["To balance the expense", "Verb phrase", "cân đối chi tiêu", "Taking on a weekend tutoring gig helped me balance the expense of renting my own flat.", "Municipalities must carefully balance the expense of social welfare programs against tax revenues."], ["To feel financially secure", "Verb phrase", "cảm thấy an tâm về mặt tài chính", "Having an emergency fund covering six months of living costs makes me feel financially secure.", "Stable employment and affordable healthcare are prerequisites for citizens to feel financially secure."]]}, {"id": 8, "unit": "UNIT 08", "title": "LEISURE TIME", "subtitle": "Hobbies, Interests, Books & Movies", "icon": "🎬", "theme_color": "#c026d3", "bg_pattern": "leisure", "vocab": [["A perennial favourite", "Noun phrase", "một tác phẩm/món ăn/hoạt động được yêu thích mãi mãi", "The Harry Potter series remains a perennial favourite among both kids and adults worldwide.", "Classic literature continues to be a perennial favourite in school curricula due to its timeless themes."], ["An avid reader", "Noun phrase", "người ham đọc sách", "Ever since primary school, I've been an avid reader who always carries a novel in my bag.", "Being an avid reader significantly expands an individual's vocabulary and critical thinking skills."], ["A page-turner", "Noun", "cuốn sách hấp dẫn không thể rời mắt", "That detective thriller was such a page-turner that I finished all 400 pages in one weekend.", "While commercial fiction is often a gripping page-turner, classic novels offer deeper philosophical insights."], ["A box office hit", "Noun phrase", "bộ phim bom tấn ăn khách phòng vé", "The latest animated movie became an instant box office hit, breaking ticket sales records in Vietnam.", "Studios frequently rely on sequels to guarantee a box office hit rather than funding original screenplays."], ["To depict an unimaginable aspect", "Verb phrase", "miêu tả một khía cạnh không thể tưởng tượng nổi", "Sci-fi films often depict an unimaginable aspect of future space colonization.", "Historical documentaries can depict an unimaginable aspect of human resilience during wartime."], ["To trigger the love for", "Verb phrase", "khơi dậy niềm đam mê/tình yêu đối với", "Watching Planet Earth as a child really triggered the love for wildlife photography in me.", "Engaging extracurricular clubs can trigger the love for reading among reluctant teenage learners."], ["To be engrossed in", "Adjective phrase", "mê mải, đắm chìm vào", "I was so engrossed in my mystery novel on the train that I nearly missed my stop.", "Children who are engrossed in digital video games for hours risk neglecting physical outdoor play."], ["From cover to cover", "Prepositional phrase", "từ trang đầu đến trang cuối (đọc hết cuốn sách)", "It's rare for me to read a non-fiction book from cover to cover, but that biography hooked me.", "Few modern students read dense academic textbooks from cover to cover, preferring targeted digital searches."], ["A leisure pursuit", "Noun phrase", "thú vui tiêu khiển, hoạt động giải trí", "Gardening on my balcony has become my favorite leisure pursuit to unwind after classes.", "Engaging in a creative leisure pursuit such as painting or music reduces cortisol levels and prevents burnout."], ["To consider myself", "Verb phrase", "tự nhận thấy bản thân là", "I wouldn't consider myself a great chef, but I definitely enjoy experimenting with new pasta recipes.", "Many urbanites consider themselves cinephiles, attending independent film festivals regularly."], ["To have great interest in", "Verb phrase", "có niềm yêu thích lớn đối với", "I have great interest in documentary films because they teach me about different corners of the globe.", "Young people today have great interest in digital content creation as both a hobby and a career."], ["To have a soft spot for", "Idiom / Verb phrase", "có tình cảm đặc biệt, rất thích", "No matter how old I get, I will always have a soft spot for classic Studio Ghibli animations.", "Audiences across generations still have a soft spot for traditional hand-drawn cinema."], ["To have a crack at", "Idiom / Verb phrase", "thử sức làm gì đó", "I've never tried pottery before, but I'd love to have a crack at it this weekend.", "Community centers should offer affordable workshops so adults can have a crack at learning musical instruments."], ["To recharge my batteries", "Idiom / Verb phrase", "nạp lại năng lượng", "Taking a quiet Sunday afternoon to read and drink tea is how I recharge my batteries.", "Paid annual leave is essential for employees to recharge their batteries and sustain high productivity."], ["To blow off (some) steam", "Idiom / Verb phrase", "xả hơi, giải tỏa căng thẳng", "Going for an evening jog around the lake helps me blow off some steam after a stressful exam.", "Recreational sports facilities provide urban youths with a healthy outlet to blow off steam."], ["To be up to my ears", "Idiom / Verb phrase", "bận ngập đầu ngập cổ", "I'd love to go to the cinema tonight, but I'm up to my ears in essay deadlines.", "When university students are up to their ears in coursework, leisure activities are often the first sacrifice."]]}, {"id": 9, "unit": "UNIT 09", "title": "A HEALTHY LIFESTYLE", "subtitle": "Health, Diet, Sport & Fitness", "icon": "🥗", "theme_color": "#10b981", "bg_pattern": "health", "vocab": [["To live a sedentary lifestyle", "Verb phrase", "sống lối sống ít vận động, ngồi nhiều", "Working from home made me realize how easy it is to live a sedentary lifestyle if you aren't careful.", "Desk-bound employees who live a sedentary lifestyle face a significantly higher risk of cardiovascular disease."], ["To adopt a balanced diet", "Verb phrase", "áp dụng chế độ ăn uống cân bằng", "Since I started cooking my own meals, it's been much easier to adopt a balanced diet rich in veggies.", "Public health campaigns should educate families on how to adopt a balanced diet on a modest budget."], ["To contain vital nutrients", "Verb phrase", "chứa các dưỡng chất thiết yếu", "Leafy greens and fatty fish contain vital nutrients that keep both your brain and body sharp.", "Whole grains and legumes contain vital nutrients that processed fast foods systematically strip away."], ["To be prone to obesity", "Verb phrase", "dễ bị béo phì", "Kids who consume sugary sodas daily are far more prone to obesity.", "Urban populations lacking access to parks and fresh produce are disproportionately prone to obesity."], ["To cut down on processed food", "Verb phrase", "cắt giảm thực phẩm chế biến sẵn", "My New Year's resolution is to cut down on processed food and snack on fresh fruit instead.", "Imposing a sugar tax can incentivize consumers to cut down on processed food and sugary beverages."], ["To detoxify your body", "Verb phrase", "thanh lọc cơ thể", "Drinking plenty of water and herbal tea helps to detoxify your body naturally.", "Staying adequately hydrated supports liver and kidney functions to effectively detoxify the body."], ["To boost your immune system", "Verb phrase", "tăng cường hệ miễn dịch", "Getting eight hours of quality sleep is the simplest way to boost your immune system.", "Regular moderate exercise and micronutrient intake work synergistically to boost the immune system."], ["To suffer from chronic diseases", "Verb phrase", "mắc các bệnh mãn tính", "Unhealthy habits in our twenties can cause us to suffer from chronic diseases later in life.", "Aging populations increasingly suffer from chronic diseases such as diabetes, placing strain on healthcare budgets."], ["To spoil your appetite", "Verb phrase", "làm mất cảm giác ngon miệng (trước bữa chính)", "My mom always tells me not to eat biscuits before dinner because it will spoil my appetite.", "Consuming high-calorie snacks right before mealtimes can spoil children's appetite for nutritious dishes."], ["You are what you eat", "Proverb / Idiom", "bạn là những gì bạn ăn (ăn uống quyết định sức khỏe)", "I truly believe the saying 'you are what you eat'—whenever I eat junk food, I feel sluggish all day.", "The adage 'you are what you eat' underscores the direct link between nutritional choices and long-term vitality."], ["To hit the gym", "Idiom / Verb phrase", "đi tập gym/thể hình", "I try to hit the gym at least three times a week right after finishing my classes.", "Providing subsidized memberships encourages corporate employees to hit the gym regularly."], ["To burn calories and build muscle", "Verb phrase", "đốt cháy calo và xây dựng cơ bắp", "Combining cardio with weightlifting is the best way to burn calories and build muscle.", "Strength training is widely recommended by physicians to burn calories and build muscle mass as people age."], ["To speed up metabolism", "Verb phrase", "tăng cường trao đổi chất", "Drinking green tea and staying active throughout the day really helps to speed up metabolism.", "Regular aerobic exercise helps to speed up metabolism, aiding sustainable weight management."], ["To stay in shape", "Verb phrase", "giữ dáng, duy trì vóc dáng cân đối", "Swimming every morning is my favorite way to stay in shape without putting stress on my joints.", "Accessible community sports centers enable residents of all ages to stay in shape."], ["To keep a lean body", "Verb phrase", "duy trì cơ thể săn chắc, ít mỡ thừa", "Athletes follow strict protein-rich meal plans to keep a lean body during competition season.", "Pairing portion control with consistent physical activity is essential to keep a lean body."], ["To maintain a healthy weight", "Verb phrase", "duy trì cân nặng khỏe mạnh", "Walking ten thousand steps a day makes it effortless for me to maintain a healthy weight.", "Preventative healthcare emphasizes educating youth on how to maintain a healthy weight to prevent hypertension."], ["To be out of condition", "Verb phrase", "yếu sức, xuống phong độ thể lực", "After skipping workouts for two months, I felt completely out of condition just climbing the stairs.", "Students who neglect physical education quickly become out of condition and fatigued."], ["To be (as) fit as a fiddle", "Idiom / Verb phrase", "khỏe như vâm, sung sức", "My grandfather walks five kilometers every morning and is still as fit as a fiddle at seventy-five.", "With preventative screenings and active lifestyles, senior citizens can remain as fit as a fiddle well into retirement."]]}, {"id": 10, "unit": "UNIT 10", "title": "THE SOCIETY", "subtitle": "Crimes, Punishment & Social Issues", "icon": "⚖️", "theme_color": "#8b5cf6", "bg_pattern": "society", "vocab": [["Cybercrime", "Noun", "tội phạm mạng", "With everyone banking online nowadays, cybercrime has become a major concern for ordinary people.", "International law enforcement agencies must collaborate closely to combat cross-border cybercrime."], ["Blue-collar crime", "Noun phrase", "tội phạm lao động chân tay (trộm cắp, cướp giật...)", "Installing better street lighting has significantly reduced blue-collar crime in our district.", "Poverty and unemployment are frequently cited as primary drivers of blue-collar crime in urban areas."], ["To be in breach of", "Prepositional phrase", "vi phạm (luật lệ, hợp đồng)", "Companies that dump untreated waste into rivers are clearly in breach of environmental laws.", "Corporations found to be in breach of data privacy regulations should face substantial financial penalties."], ["To commit vandalism", "Verb phrase", "thực hiện hành vi phá hoại tài sản công cộng", "It's infuriating to see teenagers commit vandalism by spray-painting historic monuments.", "Youths who commit vandalism often benefit more from community service than custodial sentences."], ["To reoffend", "Verb", "tái phạm tội", "Without proper job training in prison, many former inmates end up reoffending out of desperation.", "Rehabilitation programs aim to equip prisoners with vocational skills so they do not reoffend upon release."], ["To put someone on probation", "Verb phrase", "cho ai đó hưởng án treo / quản chế", "Because it was his first minor offense, the judge decided to put him on probation rather than jail him.", "Courts often choose to put first-time non-violent offenders on probation to prevent prison overcrowding."], ["Capital punishment", "Noun phrase", "án tử hình", "Whether capital punishment actually deters violent crime is a fiercely debated topic in my law class.", "Human rights organizations strongly oppose capital punishment due to the irreversible risk of executing innocent people."], ["To bring down crime rates", "Verb phrase", "kéo giảm tỷ lệ tội phạm", "Improving local schools and youth centers is a proven way to bring down crime rates long-term.", "Effective community policing and economic opportunities work together to bring down crime rates."], ["To deter juvenile delinquency", "Verb phrase", "ngăn chặn tình trạng phạm pháp ở tuổi vị thành niên", "After-school sports clubs give teenagers a positive environment and help deter juvenile delinquency.", "Parental involvement and counseling are far more effective to deter juvenile delinquency than harsh incarceration."], ["Illegal immigration", "Noun phrase", "nhập cư bất hợp pháp", "Border security and illegal immigration are always hot topics during national elections.", "Addressing economic instability in developing regions is crucial to curbing illegal immigration."], ["Brain drain", "Noun phrase", "chảy máu chất xám", "Offering competitive research grants is essential to prevent brain drain among top university graduates.", "Developing nations suffer severely from brain drain when doctors and engineers emigrate for higher salaries."], ["Gender imbalance", "Noun phrase", "mất cân bằng giới tính", "You can still notice a clear gender imbalance in executive boardrooms and engineering departments.", "Targeted scholarships for women in STEM fields help rectify the historical gender imbalance in tech."], ["The insufficiency of water", "Noun phrase", "sự thiếu hụt nguồn nước", "During the dry season, farmers in the delta often struggle with the insufficiency of water for crops.", "Climate change and over-extraction have exacerbated the insufficiency of water across arid regions."], ["Social welfare", "Noun phrase", "phúc lợi xã hội", "Nordic countries are famous for their generous social welfare systems that support unemployed citizens.", "A robust social welfare safety net prevents vulnerable families from falling into extreme poverty."], ["To highlight the need for", "Verb phrase", "nhấn mạnh sự cần thiết của", "Recent floods really highlight the need for better urban drainage systems in coastal cities.", "Rising mental health issues among adolescents highlight the need for school-based psychological counseling."], ["To undergo significant transformation", "Verb phrase", "trải qua sự chuyển đổi sâu sắc, đáng kể", "Vietnamese society has undergone significant transformation over the past thirty years of rapid growth.", "Traditional family structures continue to undergo significant transformation as women increasingly enter the workforce."], ["To come into force", "Verb phrase", "có hiệu lực thi hành (luật)", "The new law banning drunk driving came into force last year and made roads much safer.", "Once strict emissions standards come into force, manufacturers will be compelled to adopt cleaner technologies."], ["For the common good", "Prepositional phrase", "vì lợi ích chung", "Wearing masks during an outbreak is a small sacrifice everyone should make for the common good.", "Taxation policies are designed to redistribute wealth and fund public infrastructure for the common good."]]}, {"id": 11, "unit": "UNIT 11", "title": "GROWING UP", "subtitle": "Childhood, Adulthood & Relationships", "icon": "🌱", "theme_color": "#f59e0b", "bg_pattern": "growing", "vocab": [["A kid at heart", "Noun phrase", "người có tâm hồn trẻ trung, hồn nhiên", "Even though my dad is fifty, he's still a kid at heart who loves building Lego sets with us.", "Maintaining curiosity and playfulness by staying a kid at heart contributes positively to adult mental well-being."], ["To spend some quality time", "Verb phrase", "dành thời gian quý báu, chất lượng bên nhau", "We put away all our phones during Sunday dinner so we can spend some quality time together.", "Busy working parents must intentionally schedule weekends to spend some quality time with their children."], ["To be on good terms", "Verb phrase", "có mối quan hệ tốt đẹp, hòa thuận", "I'm lucky to be on good terms with all my neighbors; we always look out for each other.", "Maintaining diplomatic dialogue allows neighboring countries to remain on good terms despite minor disputes."], ["To break the ice", "Idiom / Verb phrase", "phá vỡ sự ngượng ngùng ban đầu", "Our professor told a funny story on the first day of class to break the ice among nervous freshmen.", "Team-building retreats are specifically structured to break the ice between newly hired employees."], ["To share a lot in common", "Verb phrase", "có nhiều điểm chung", "My roommate and I hit it off immediately because we share a lot in common, especially our taste in music.", "Lasting friendships are often built when individuals share a lot in common regarding core values."], ["To go back years", "Verb phrase", "quen biết nhau nhiều năm rồi", "Lan and I go back years—we've been inseparable since the first grade.", "Childhood friendships that go back years provide invaluable emotional stability throughout adulthood."], ["To cement the friendship", "Verb phrase", "thắt chặt tình bạn", "Backpacking across Europe together really helped to cement the friendship between us.", "Overcoming shared challenges during university years often serves to cement the friendship for life."], ["To see eye to eye", "Idiom / Verb phrase", "đồng tình, có cùng quan điểm", "My sister and I don't always see eye to eye on fashion, but we always support each other.", "Generational gaps often mean parents and teenagers fail to see eye to eye on career choices."], ["To reminisce about my childhood", "Verb phrase", "hồi tưởng, ôn lại kỷ niệm tuổi thơ", "Whenever my cousins gather for Tet, we love to reminisce about our childhood games in the countryside.", "Elderly individuals often find comfort when they reminisce about their childhood with younger family members."], ["To have fond remembrances", "Verb phrase", "có những ký ức đẹp đẽ, êm đềm", "I have fond remembrances of flying kites with my grandfather every summer afternoon.", "Adults who have fond remembrances of early schooling tend to value lifelong learning."], ["Born and bred", "Idiom / Adjective phrase", "sinh ra và lớn lên ở đâu đó", "I was born and bred in Hanoi, so I know every single hidden alley and street food stall here.", "Residents who are born and bred in rural villages often possess deep ecological knowledge of their land."], ["To be well brought-up", "Adjective phrase", "được nuôi dạy tốt, có giáo dục", "Everyone compliments my little cousin because she is so polite and well brought-up.", "Children who are well brought-up tend to demonstrate greater empathy and respect for societal norms."], ["To be indulged dreadfully", "Verb phrase", "bị nuông chiều thái quá", "Single children are sometimes indulged dreadfully by grandparents, which can make them spoiled.", "Children who are indulged dreadfully often struggle to cope with frustration and setbacks in adulthood."], ["To have good manners", "Verb phrase", "cư xử lịch thiệp, lễ phép", "My parents always emphasized that having good manners is far more important than getting top grades.", "Teaching children to have good manners lays the foundation for harmonious social interactions."], ["To while away the hours", "Verb phrase", "giết thời gian một cách thư thái", "As kids, we used to while away the hours reading comic books under the big banyan tree.", "Without digital tablets, children in previous generations would while away the hours inventing outdoor games."], ["To get up to all sorts of mischief", "Verb phrase", "bày đủ trò nghịch ngợm", "My brothers and I used to get up to all sorts of mischief whenever our parents left us home alone.", "Supervised extracurricular activities channel teenagers' energy positively so they do not get up to all sorts of mischief."]]}, {"id": 12, "unit": "UNIT 12", "title": "EDUCATION", "subtitle": "Study, Research, Stress & Pressure", "icon": "🎓", "theme_color": "#0ea5e9", "bg_pattern": "education", "vocab": [["To take it seriously", "Verb phrase", "nghiêm túc thực hiện/xem trọng việc gì", "Once I realized how important English is for my future, I started to take it seriously.", "Students must take academic integrity seriously to foster genuine intellectual growth."], ["The tip of the iceberg", "Idiom / Noun phrase", "phần nổi của tảng băng chìm (một phần nhỏ của vấn đề lớn)", "Memorizing vocabulary lists is just the tip of the iceberg when it comes to mastering a language.", "Reported cases of student burnout represent merely the tip of the iceberg of academic mental health issues."], ["To brush up on", "Phrasal verb", "ôn lại, trau dồi lại kiến thức cũ", "Before my trip to Paris, I spent two weeks trying to brush up on my high school French.", "Professionals returning to the workforce often take short courses to brush up on industry software."], ["To the best of my ability", "Prepositional phrase", "hết sức có thể của bản thân", "Even when a subject is tough, I always try to complete every assignment to the best of my ability.", "Educational systems should encourage learners to perform to the best of their ability rather than solely chasing rankings."], ["To get on top of things", "Idiom / Verb phrase", "kiểm soát tốt công việc/học tập", "Using a weekly planner really helps me get on top of things during midterm exams.", "Time-management workshops equip freshmen with strategies to get on top of things amidst heavy university workloads."], ["To be in my element", "Idiom / Verb phrase", "được làm việc sở trường, đúng môi trường yêu thích", "Whenever we have group discussions in literature class, I feel completely in my element.", "Students flourish academically when curricula allow them to discover subjects where they are in their element."], ["To think ahead", "Verb phrase", "suy nghĩ trước, lên kế hoạch cho tương lai", "Starting my IELTS preparation in grade eleven was a smart way to think ahead for university applications.", "Encouraging undergraduates to think ahead about career pathways reduces post-graduation unemployment."], ["To broaden my horizons", "Verb phrase", "mở mang tầm mắt, kiến thức", "Reading books outside my major has really helped to broaden my horizons.", "Student exchange programs broaden young people's horizons by exposing them to diverse academic methodologies."], ["To get there", "Idiom / Verb phrase", "đạt được mục tiêu, thành công", "Reaching Band 8.0 takes patience, but with daily practice I know I'll get there.", "Consistent effort and constructive feedback enable even struggling learners to eventually get there."], ["To call it a day", "Idiom / Verb phrase", "kết thúc công việc/học tập trong ngày để nghỉ ngơi", "After studying for five hours straight, I decided to call it a day and get some sleep.", "Knowing when to call it a day prevents cognitive exhaustion and improves long-term memory retention."], ["To learn from trial and error", "Verb phrase", "học hỏi từ việc thử nghiệm và rút kinh nghiệm từ sai lầm", "Coding isn't something you memorize; you really have to learn from trial and error.", "Scientific inquiry fundamentally relies on researchers' willingness to learn from trial and error."], ["To make sense of", "Verb phrase", "hiểu được, nắm bắt ý nghĩa của", "It took me ages to make sense of complex grammar structures until I saw them in context.", "Data literacy enables citizens to make sense of statistical claims presented in the news."], ["To rack my brains", "Idiom / Verb phrase", "vắt óc suy nghĩ", "I had to rack my brains during the speaking exam to remember the exact idiom I wanted to use.", "Rote memorization forces students to rack their brains during exams without fostering true comprehension."], ["To cram for exams", "Verb phrase", "học nhồi nhét trước kỳ thi", "I hate staying up all night to cram for exams because I forget everything the next morning.", "Assessment systems centered entirely on final tests incentivize students to cram for exams rather than learn deeply."], ["To think on my feet", "Idiom / Verb phrase", "ứng biến nhanh, suy nghĩ nhạy bén", "IELTS Speaking Part 3 really tests your ability to think on your feet when asked unexpected questions.", "Debating societies train students to think on their feet and articulate coherent arguments under pressure."], ["To bring out the best in me", "Verb phrase", "khơi dậy những phẩm chất tốt nhất của tôi", "Having a supportive mentor really helped to bring out the best in me during my thesis.", "Collaborative learning environments tend to bring out the best in students by combining diverse strengths."]]}, {"id": 13, "unit": "UNIT 13", "title": "THE MEDIA", "subtitle": "Advertising, Television & Newspapers", "icon": "📺", "theme_color": "#6366f1", "bg_pattern": "media", "vocab": [["To appear out of the blue", "Idiom / Verb phrase", "xuất hiện bất thình lình, không báo trước", "Pop-up ads always seem to appear out of the blue right when I'm about to click an article.", "Viral trends on social media often appear out of the blue, rapidly reshaping consumer demand."], ["To create a hype", "Verb phrase", "tạo cơn sốt, thổi phồng sự chú ý", "Tech companies love to create a hype months before launching a slightly updated phone.", "Aggressive marketing campaigns frequently create a hype around products that offer minimal real innovation."], ["To go viral", "Verb phrase", "lan truyền chóng mặt trên mạng", "Her hilarious cover of that song went viral overnight, gaining millions of views.", "Misinformation can go viral on social platforms far faster than fact-checked journalism."], ["To be ubiquitous", "Adjective phrase", "có mặt ở khắp mọi nơi", "Smartphone advertisements have become completely ubiquitous on buses, billboards, and apps.", "Digital advertising has grown so ubiquitous that consumers increasingly suffer from banner blindness."], ["To be found all over the place", "Verb phrase", "được tìm thấy ở khắp mọi nơi", "Posters for that blockbuster movie can be found all over the place in downtown Hanoi.", "Fast-food commercials can be found all over the place during children's prime television hours."], ["To reach target audience", "Verb phrase", "tiếp cận đúng đối tượng khách hàng mục tiêu", "Social media algorithms make it super easy for small brands to reach their target audience.", "Data-driven advertising allows corporations to reach their target audience with unprecedented precision."], ["To increase brand awareness", "Verb phrase", "tăng độ nhận diện thương hiệu", "Sponsoring local music festivals is a great way for startups to increase brand awareness.", "Consistent visual storytelling across digital channels helps businesses increase brand awareness globally."], ["To get on my nerves", "Idiom / Verb phrase", "làm tôi bực mình, khó chịu", "Un-skippable thirty-second ads before YouTube videos really get on my nerves.", "Intrusive telemarketing calls frequently get on consumers' nerves and damage corporate reputation."], ["To include celebrity endorsement", "Verb phrase", "bao gồm sự quảng bá của người nổi tiếng", "Cosmetic brands often include celebrity endorsement in their ads to win shoppers' trust.", "Campaigns that include celebrity endorsement often sway impressionable teenagers into impulse buying."], ["Rigid screening", "Noun phrase", "sự kiểm duyệt khắt khe, nghiêm ngặt", "Children's TV programs should go through rigid screening to ensure there's no violent content.", "Implementing rigid screening of advertisements protects consumers from fraudulent health claims."], ["To watch the box", "Idiom / Verb phrase", "xem tivi", "Instead of going out on rainy evenings, my family loves to curl up on the sofa and watch the box.", "Traditional habits like gathering to watch the box have declined sharply due to on-demand streaming."], ["To let my hair down", "Idiom / Verb phrase", "thư giãn, xõa hết mình", "Watching a lighthearted comedy show on Friday night is my favorite way to let my hair down.", "Entertainment media provides hardworking citizens with an accessible avenue to let their hair down."], ["To be highly entertaining and addictive", "Adjective phrase", "vô cùng giải trí và gây nghiện", "Short-form video apps are designed to be highly entertaining and addictive, so hours fly by.", "Binge-worthy streaming series are engineered to be highly entertaining and addictive, reducing sleep duration."], ["To be attention-grabbing", "Adjective phrase", "thu hút sự chú ý ngay lập tức", "Online news sites often use attention-grabbing headlines just to get more clicks.", "Effective public service announcements must be attention-grabbing to convey urgent safety messages."], ["To be glued to screens", "Idiom / Verb phrase", "dán mắt vào màn hình", "Nowadays, you can walk into any cafe and see everyone glued to screens instead of chatting.", "When children remain glued to screens for prolonged periods, their physical and social development suffers."], ["To get the news instantaneously", "Verb phrase", "cập nhật tin tức ngay lập tức", "Twitter and online portals allow us to get the news instantaneously as events unfold.", "Digital journalism enables citizens to get the news instantaneously, though speed sometimes compromises accuracy."], ["To keep up with what's going on", "Verb phrase", "theo kịp những gì đang diễn ra", "I listen to a ten-minute news podcast every morning just to keep up with what's going on in the world.", "Reading reputable newspapers empowers citizens to keep up with what's going on and participate in civic life."], ["To report current affairs", "Verb phrase", "đưa tin thời sự", "Public broadcasters have a duty to report current affairs objectively without political bias.", "Investigative journalists risk their safety to report current affairs and hold powerful institutions accountable."], ["To serve educational purposes", "Verb phrase", "phục vụ mục đích giáo dục", "Well-made nature documentaries serve educational purposes while still being visually stunning.", "State-funded television channels should allocate prime airtime to programs that serve educational purposes."], ["To be widely broadcasted", "Verb phrase", "được phát sóng rộng rãi", "The World Cup final is widely broadcasted to billions of viewers across every continent.", "Public health guidelines must be widely broadcasted across multiple media formats during emergencies."]]}, {"id": 14, "unit": "UNIT 14", "title": "ENVIRONMENT", "subtitle": "Environmental Problems & Protection", "icon": "🌿", "theme_color": "#059669", "bg_pattern": "environment", "vocab": [["To be under threat", "Verb phrase", "đang bị đe dọa", "Many rare marine species in Vietnam are currently under threat due to plastic pollution.", "Coral reefs worldwide are under threat from rising ocean temperatures and acidification."], ["To put various species on the verge of extinction", "Verb phrase", "đẩy nhiều loài sinh vật đến bờ vực tuyệt chủng", "Illegal poaching and deforestation have put various species on the verge of extinction.", "Unchecked habitat fragmentation continues to put various species on the verge of extinction."], ["To do us any good", "Verb phrase", "mang lại lợi ích gì cho chúng ta (thường dùng phủ định)", "Ignoring climate warnings won't do us any good in the long run.", "Short-term economic gains from logging will not do society any good if ecosystems collapse."], ["To destroy the natural habitats", "Verb phrase", "phá hủy môi trường sống tự nhiên", "Clearing tropical rainforests for palm oil plantations destroys the natural habitats of orangutans.", "Urban expansion frequently destroys the natural habitats of native wildlife, disrupting biodiversity."], ["To die out", "Phrasal verb", "tuyệt chủng, biến mất hoàn toàn", "If we don't protect sea turtles now, they could completely die out within a few decades.", "Thousands of insect species may die out unnoticed due to widespread pesticide use."], ["To contract respiratory diseases", "Verb phrase", "mắc các bệnh về đường hô hấp", "People living near busy highways are much more likely to contract respiratory diseases.", "Prolonged exposure to industrial smog causes urban residents to contract respiratory diseases."], ["The decrease in lung functions", "Noun phrase", "sự suy giảm chức năng phổi", "Doctors warn that breathing polluted air daily leads to a noticeable decrease in lung functions.", "Studies link high levels of urban air pollution directly to the decrease in lung functions among children."], ["Particulate matter", "Noun phrase", "bụi mịn (PM2.5, PM10)", "I always check the particulate matter index on my weather app before going for an outdoor run.", "Vehicular exhaust is a primary contributor to fine particulate matter in densely populated cities."], ["Every action counts", "Sentence / Idiom", "mỗi hành động nhỏ đều có ý nghĩa", "Even bringing your own tote bag to the supermarket matters because every action counts.", "While systemic policy change is vital, grassroots campaigns remind citizens that every action counts."], ["To go green", "Verb phrase", "sống xanh, thân thiện với môi trường", "Our university recently decided to go green by banning single-use plastic bottles on campus.", "Corporations are increasingly incentivized to go green as eco-conscious consumers demand sustainable products."], ["To tackle the problem", "Verb phrase", "giải quyết vấn đề", "Governments and individuals need to join hands to tackle the problem of climate change.", "Comprehensive waste-sorting infrastructure is urgently required to tackle the problem of landfill overflow."], ["A biodiversity conservation plan", "Noun phrase", "kế hoạch bảo tồn đa dạng sinh học", "National parks need strict funding and a solid biodiversity conservation plan to protect wildlife.", "Implementing a biodiversity conservation plan requires balancing ecological protection with local livelihoods."], ["Sustainable development", "Noun phrase", "phát triển bền vững", "Eco-tourism is a great example of sustainable development that protects nature while creating jobs.", "True sustainable development meets present economic needs without compromising the environment for future generations."], ["To seek alternatives", "Verb phrase", "tìm kiếm các giải pháp/nguồn thay thế", "Scientists are working around the clock to seek alternatives to single-use plastics.", "Oil-dependent economies must actively seek alternatives before fossil fuel reserves are depleted."], ["To invest on renewable energy", "Verb phrase", "đầu tư vào năng lượng tái tạo", "Vietnam has huge potential to invest in renewable energy like solar and wind power.", "Governments should subsidize clean tech and invest in renewable energy to achieve net-zero emissions."], ["To raise awareness of environmental issues", "Verb phrase", "nâng cao nhận thức về các vấn đề môi trường", "Documentaries like Blue Planet do an incredible job to raise awareness of environmental issues.", "Integrating ecology into primary education helps raise awareness of environmental issues from childhood."]]}, {"id": 15, "unit": "UNIT 15", "title": "ACCOMMODATION", "subtitle": "Houses, Buildings, Urban & Rural Life", "icon": "🏡", "theme_color": "#d97706", "bg_pattern": "accommodation", "vocab": [["A baronial high-rise", "Noun phrase", "tòa nhà cao tầng nguy nga, tráng lệ", "My cousin lives in a baronial high-rise overlooking the Saigon River with amazing facilities.", "Luxury developers often construct a baronial high-rise in city centers to attract affluent buyers."], ["To be spotted from a great distance", "Verb phrase", "có thể nhìn thấy từ khoảng cách rất xa", "Landmark 81 is so tall that it can be spotted from a great distance across Ho Chi Minh City.", "Iconic skyscrapers serve as urban landmarks that can be spotted from a great distance."], ["To be packed with visitors", "Verb phrase", "đông nghịt du khách", "The Old Quarter in Hanoi is always packed with visitors on weekend evenings.", "Historic city centers risk losing their charm when streets become perpetually packed with visitors."], ["To capture spectacular panoramic views", "Verb phrase", "chiêm ngưỡng tầm nhìn toàn cảnh ngoạn mục", "We went up to the rooftop skydeck to capture spectacular panoramic views of the city skyline.", "Hillside eco-lodges are strategically designed to capture spectacular panoramic views of surrounding valleys."], ["To be fascinated by what it offers", "Verb phrase", "bị mê hoặc bởi những gì nơi đó mang lại", "When I first visited Hoi An, I was completely fascinated by what it offers, from lanterns to tailors.", "Tourists relocating to vibrant cultural hubs are often fascinated by what they offer in terms of arts and dining."], ["An open space surrounded by nature", "Noun phrase", "không gian mở được bao quanh bởi thiên nhiên", "My dream house is a cozy wooden cottage in an open space surrounded by nature.", "Urban planners should prioritize creating an open space surrounded by nature to improve residents' mental health."], ["To be filled with natural lights", "Verb phrase", "tràn ngập ánh sáng tự nhiên", "I love studying in cafes with huge glass windows so the room is filled with natural lights.", "Modern architectural designs ensure apartments are filled with natural lights to reduce electricity consumption."], ["A soothing and peaceful vibe", "Noun phrase", "bầu không khí êm dịu và yên bình", "Adding indoor plants and warm lamps gives my bedroom a soothing and peaceful vibe.", "Botanical gardens provide city dwellers with a soothing and peaceful vibe away from urban noise."], ["To be decorated with antique furniture", "Verb phrase", "được trang trí bằng đồ nội thất cổ", "My grandparents' living room is decorated with antique furniture passed down for generations.", "Heritage boutique hotels are often decorated with antique furniture to preserve historical authenticity."], ["To have its own unique charm", "Verb phrase", "có nét quyến rũ độc đáo riêng", "Every neighborhood in Hanoi has its own unique charm, from French colonial villas to lively markets.", "Preserving historic architecture ensures each city continues to have its own unique charm rather than looking uniform."], ["Cost of living", "Noun phrase", "chi phí sinh hoạt", "Although salaries are higher in big cities, the cost of living eats up most of your paycheck.", "The soaring cost of living in metropolises is prompting many remote workers to relocate to smaller towns."], ["Hustle and bustle", "Noun phrase", "sự hối hả và nhộn nhịp", "I enjoy the hustle and bustle of city life during the week, though I crave quiet on Sundays.", "Many retirees leave major cities to escape the relentless hustle and bustle of urban life."], ["Modernized infrastructure", "Noun phrase", "cơ sở hạ tầng hiện đại hóa", "Living in a big city means enjoying modernized infrastructure like metro lines and fiber-optic internet.", "Attracting international businesses requires substantial investment in modernized infrastructure."], ["To be full of frantic activities", "Verb phrase", "đầy rẫy những hoạt động hối hả, cuồng nhiệt", "Downtown streets are always full of frantic activities from early morning until midnight.", "Commercial districts remain full of frantic activities, contributing to elevated stress levels among residents."], ["Inner-city slums", "Noun phrase", "khu ổ chuột trong nội đô", "Rapid urbanization without proper planning often leads to the growth of inner-city slums.", "Governments must invest in urban renewal projects to replace inner-city slums with safe, sanitary housing."], ["A laidback pace of life", "Noun phrase", "nhịp sống thư thả, chậm rãi", "Whenever I visit Da Lat, I immediately fall in love with its laidback pace of life.", "Rural towns attract individuals seeking a laidback pace of life and stronger interpersonal connections."], ["Peace and tranquility", "Noun phrase", "sự bình yên và tĩnh lặng", "Nothing beats waking up to the sound of birds and enjoying the peace and tranquility of the countryside.", "Protecting rural greenbelts preserves the peace and tranquility valued by both residents and visitors."], ["A sense of community", "Noun phrase", "tình làng nghĩa xóm, sự gắn kết cộng đồng", "In small villages, people share a strong sense of community and always help out during weddings or funerals.", "High-rise apartment living often weakens the traditional sense of community found in low-rise neighborhoods."], ["Lack of essential facilities", "Noun phrase", "sự thiếu thốn các tiện ích thiết yếu", "The main downside of moving to a remote village is the lack of essential facilities like specialized hospitals.", "The lack of essential facilities in rural regions drives young families to migrate toward urban centers."], ["To travel long distances", "Verb phrase", "di chuyển quãng đường dài", "People living in the suburbs often have to travel long distances just to reach their workplaces.", "Suburban sprawl forces commuters to travel long distances daily, increasing carbon footprints."]]}];
+
+// State
+let currentTopicIndex = 0;
+let hideMeaning = false;
+let hideWord = false;
+let filterUnmastered = false;
+let masteredSet = new Set(JSON.parse(localStorage.getItem('msHangIeltsMastered') || '[]'));
+let totalQuizPoints = parseInt(localStorage.getItem('msHangIeltsPoints') || '0', 10);
+
+// Quiz state per topic
+let quizState = {
+  questions: [],
+  currentQ: 0,
+  topicScore: 0,
+  streak: 0,
+  answered: false,
+  finished: false
+};
+
+// Flashcard state
+let fcIndex = 0;
+let fcFlipped = false;
+
+// British English (en-GB) Speech Synthesis
+let ukVoice = null;
+function loadUKVoice() {
+  const voices = window.speechSynthesis.getVoices();
+  ukVoice = voices.find(v => v.lang === 'en-GB' && (v.name.includes('Google') || v.name.includes('Daniel') || v.name.includes('Kate') || v.name.includes('Female')))
+         || voices.find(v => v.lang === 'en-GB')
+         || voices.find(v => v.lang.startsWith('en-'));
+}
+if ('speechSynthesis' in window) {
+  loadUKVoice();
+  window.speechSynthesis.onvoiceschanged = loadUKVoice;
+}
+
+function speakUK(text, rate = 0.95) {
+  if (!('speechSynthesis' in window)) {
+    alert('Trình duyệt của bạn chưa hỗ trợ đọc Audio.');
+    return;
+  }
+  window.speechSynthesis.cancel();
+  const utter = new SpeechSynthesisUtterance(text);
+  if (!ukVoice) loadUKVoice();
+  if (ukVoice) utter.voice = ukVoice;
+  utter.lang = 'en-GB';
+  utter.rate = rate;
+  utter.pitch = 1.02;
+  window.speechSynthesis.speak(utter);
+}
+
+let playAllTimer = null;
+function playAllTopicWords() {
+  window.speechSynthesis.cancel();
+  const vocab = TOPICS[currentTopicIndex].vocab;
+  let idx = 0;
+  function next() {
+    if (idx >= vocab.length) return;
+    const utter = new SpeechSynthesisUtterance(vocab[idx][0]);
+    if (!ukVoice) loadUKVoice();
+    if (ukVoice) utter.voice = ukVoice;
+    utter.lang = 'en-GB';
+    utter.rate = 0.92;
+    utter.onend = () => {
+      idx++;
+      playAllTimer = setTimeout(next, 650);
+    };
+    window.speechSynthesis.speak(utter);
+  }
+  next();
+}
+
+// Custom Thematic SVG Illustrations for Background
+function getTopicBackgroundSVG(pattern, icon) {
+  const illustrations = {
+    travel: `<svg width="100%" height="100%" viewBox="0 0 1200 800" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="980" cy="160" r="140" fill="#fbcfe8"/>
+      <path d="M120 650 Q 420 480 720 620 T 1180 540" stroke="#f472b6" stroke-width="6" stroke-dasharray="16 14"/>
+      <path d="M880 180 L1020 130 L960 220 L940 190 Z" fill="#e84a7f"/>
+      <circle cx="220" cy="220" r="90" stroke="#f9a8d4" stroke-width="5" stroke-dasharray="10 10"/>
+      <text x="900" y="680" font-size="130" opacity="0.35">✈️🌍🧳</text>
+    </svg>`,
+    comm: `<svg width="100%" height="100%" viewBox="0 0 1200 800" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="780" y="90" width="280" height="150" rx="40" fill="#fbcfe8"/>
+      <polygon points="830,240 870,240 820,285" fill="#fbcfe8"/>
+      <rect x="140" y="480" width="240" height="120" rx="35" fill="#fce7f3"/>
+      <circle cx="950" cy="600" r="130" stroke="#f472b6" stroke-width="4" stroke-dasharray="12 12"/>
+      <text x="820" y="650" font-size="120" opacity="0.35">💬🗣️🌐</text>
+    </svg>`,
+    modern: `<svg width="100%" height="100%" viewBox="0 0 1200 800" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="960" cy="220" r="170" stroke="#f472b6" stroke-width="4"/>
+      <ellipse cx="960" cy="220" rx="170" ry="65" stroke="#f472b6" stroke-width="3"/>
+      <ellipse cx="960" cy="220" rx="65" ry="170" stroke="#f472b6" stroke-width="3"/>
+      <rect x="150" y="520" width="60" height="220" rx="8" fill="#fbcfe8"/>
+      <rect x="230" y="450" width="75" height="290" rx="8" fill="#f9a8d4"/>
+      <rect x="325" y="500" width="65" height="240" rx="8" fill="#fbcfe8"/>
+      <text x="850" y="690" font-size="120" opacity="0.35">🏙️🌐🚀</text>
+    </svg>`,
+    tech: `<svg width="100%" height="100%" viewBox="0 0 1200 800" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="820" y="110" width="260" height="170" rx="22" stroke="#f472b6" stroke-width="6" fill="#fce7f3"/>
+      <line x1="790" y1="295" x2="1110" y2="295" stroke="#e84a7f" stroke-width="8" stroke-linecap="round"/>
+      <circle cx="240" cy="250" r="110" stroke="#f9a8d4" stroke-width="5" stroke-dasharray="8 12"/>
+      <text x="840" y="670" font-size="120" opacity="0.35">💻🤖📱</text>
+    </svg>`,
+    history: `<svg width="100%" height="100%" viewBox="0 0 1200 800" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <polygon points="950,90 790,180 1110,180" fill="#f9a8d4"/>
+      <rect x="820" y="180" width="25" height="150" fill="#fbcfe8"/>
+      <rect x="895" y="180" width="25" height="150" fill="#fbcfe8"/>
+      <rect x="975" y="180" width="25" height="150" fill="#fbcfe8"/>
+      <rect x="1050" y="180" width="25" height="150" fill="#fbcfe8"/>
+      <rect x="780" y="330" width="340" height="22" rx="6" fill="#f472b6"/>
+      <text x="830" y="680" font-size="120" opacity="0.35">🏛️📜🏺</text>
+    </svg>`,
+    work: `<svg width="100%" height="100%" viewBox="0 0 1200 800" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="820" y="150" width="250" height="170" rx="24" fill="#fbcfe8" stroke="#f472b6" stroke-width="5"/>
+      <path d="M900 150 V115 H990 V150" stroke="#e84a7f" stroke-width="6"/>
+      <path d="M160 660 L260 560 L340 610 L470 460" stroke="#e84a7f" stroke-width="8" stroke-linecap="round"/>
+      <text x="840" y="680" font-size="120" opacity="0.35">💼📈🏢</text>
+    </svg>`,
+    money: `<svg width="100%" height="100%" viewBox="0 0 1200 800" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="950" cy="210" r="120" fill="#fbcfe8" stroke="#f472b6" stroke-width="6"/>
+      <circle cx="840" cy="290" r="80" fill="#fce7f3" stroke="#e84a7f" stroke-width="5"/>
+      <text x="840" y="680" font-size="120" opacity="0.35">💳💰📊</text>
+    </svg>`,
+    leisure: `<svg width="100%" height="100%" viewBox="0 0 1200 800" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="800" y="120" width="270" height="180" rx="24" fill="#fbcfe8"/>
+      <polygon points="910,175 910,245 975,210" fill="#e84a7f"/>
+      <text x="830" y="680" font-size="120" opacity="0.35">🎬📚🎨</text>
+    </svg>`,
+    health: `<svg width="100%" height="100%" viewBox="0 0 1200 800" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M950 310 C950 310 810 215 810 140 C810 95 850 70 890 70 C920 70 940 90 950 110 C960 90 980 70 1010 70 C1050 70 1090 95 1090 140 C1090 215 950 310 950 310 Z" fill="#fbcfe8"/>
+      <text x="830" y="680" font-size="120" opacity="0.35">🥗🏃‍♀️💪</text>
+    </svg>`,
+    society: `<svg width="100%" height="100%" viewBox="0 0 1200 800" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="950" y1="90" x2="950" y2="330" stroke="#e84a7f" stroke-width="8"/>
+      <line x1="820" y1="140" x2="1080" y2="140" stroke="#e84a7f" stroke-width="6"/>
+      <circle cx="820" cy="210" r="45" fill="#fbcfe8"/>
+      <circle cx="1080" cy="210" r="45" fill="#fbcfe8"/>
+      <text x="830" y="680" font-size="120" opacity="0.35">⚖️🤝🏛️</text>
+    </svg>`,
+    growing: `<svg width="100%" height="100%" viewBox="0 0 1200 800" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="950" cy="200" r="130" fill="#fce7f3"/>
+      <text x="830" y="680" font-size="120" opacity="0.35">🌱👨‍👩‍👧‍👦🎈</text>
+    </svg>`,
+    education: `<svg width="100%" height="100%" viewBox="0 0 1200 800" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <polygon points="950,100 780,175 950,250 1120,175" fill="#f9a8d4"/>
+      <path d="M840 205 V275 C840 275 950 325 1060 275 V205" fill="#fbcfe8"/>
+      <text x="830" y="680" font-size="120" opacity="0.35">🎓📖✏️</text>
+    </svg>`,
+    media: `<svg width="100%" height="100%" viewBox="0 0 1200 800" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="810" y="120" width="270" height="180" rx="28" stroke="#e84a7f" stroke-width="6" fill="#fbcfe8"/>
+      <circle cx="945" cy="210" r="45" fill="#ffffff"/>
+      <text x="830" y="680" font-size="120" opacity="0.35">📺📰📢</text>
+    </svg>`,
+    environment: `<svg width="100%" height="100%" viewBox="0 0 1200 800" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M840 290 C840 160 970 100 1080 110 C1070 230 990 310 840 290 Z" fill="#fbcfe8"/>
+      <text x="830" y="680" font-size="120" opacity="0.35">🌿🌏♻️</text>
+    </svg>`,
+    accommodation: `<svg width="100%" height="100%" viewBox="0 0 1200 800" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <polygon points="950,95 795,205 1105,205" fill="#f472b6"/>
+      <rect x="830" y="205" width="240" height="150" rx="12" fill="#fbcfe8"/>
+      <rect x="920" y="265" width="60" height="90" fill="#ffffff"/>
+      <text x="830" y="680" font-size="120" opacity="0.35">🏡🏢🌳</text>
+    </svg>`
+  };
+  return illustrations[pattern] || illustrations.travel;
+}
+
+// Render Sidebar
+function renderSidebar() {
+  const listEl = document.getElementById('topicList');
+  listEl.innerHTML = TOPICS.map((t, idx) => {
+    const masteredInTopic = t.vocab.filter(v => masteredSet.has(`${t.id}_${v[0]}`)).length;
+    return `
+      <button class="topic-btn ${idx === currentTopicIndex ? 'active' : ''}" onclick="selectTopic(${idx})">
+        <div class="topic-icon">${t.icon}</div>
+        <div class="topic-info">
+          <div class="topic-unit">${t.unit}</div>
+          <div class="topic-name">${t.title}</div>
+        </div>
+        <div class="topic-count">${masteredInTopic}/${t.vocab.length}</div>
+      </button>
+    `;
+  }).join('');
+
+  updateGlobalStats();
+}
+
+function updateGlobalStats() {
+  const totalWords = TOPICS.reduce((acc, t) => acc + t.vocab.length, 0);
+  const masteredCount = masteredSet.size;
+  const pct = Math.round((masteredCount / totalWords) * 100);
+  document.getElementById('masteredCountText').textContent = `${masteredCount} / ${totalWords} từ (${pct}%)`;
+  document.getElementById('globalProgressFill').style.width = `${pct}%`;
+  document.getElementById('globalScoreText').textContent = `${totalQuizPoints} điểm`;
+}
+
+function selectTopic(idx) {
+  window.speechSynthesis.cancel();
+  if (playAllTimer) clearTimeout(playAllTimer);
+  currentTopicIndex = idx;
+  document.getElementById('searchInput').value = '';
+  initTopicQuiz();
+  renderAll();
+  if (window.innerWidth <= 960) {
+    document.getElementById('sidebar').classList.remove('open');
+  }
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function toggleSidebar() {
+  document.getElementById('sidebar').classList.toggle('open');
+}
+
+function renderHero() {
+  const t = TOPICS[currentTopicIndex];
+  document.getElementById('topicBgArt').innerHTML = getTopicBackgroundSVG(t.bg_pattern, t.icon);
+  document.getElementById('topicHero').innerHTML = `
+    <div class="hero-left">
+      <div class="hero-emoji">${t.icon}</div>
+      <div>
+        <span class="hero-unit-tag">${t.unit} • ${t.vocab.length} TỪ VỰNG BAND 8.0</span>
+        <h1 class="hero-title">${t.title}</h1>
+        <div class="hero-subtitle">Chủ điểm: ${t.subtitle}</div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="creator-pill">✨ Biên soạn: Ms Lê Hằng English 8.0</div>
+      <div style="font-size:12px; color:var(--text-muted); margin-top:6px; font-weight:600;">
+        🎧 Audio chuẩn Anh - Anh (UK) • Speaking & Writing Task 2
+      </div>
+    </div>
+  `;
+}
+
+function toggleStudyMode(mode) {
+  if (mode === 'meaning') {
+    hideMeaning = !hideMeaning;
+    document.getElementById('btnHideMeaning').classList.toggle('active-mode', hideMeaning);
+  } else if (mode === 'word') {
+    hideWord = !hideWord;
+    document.getElementById('btnHideWord').classList.toggle('active-mode', hideWord);
+  }
+  renderVocabList();
+}
+
+function toggleUnmasteredFilter() {
+  filterUnmastered = !filterUnmastered;
+  document.getElementById('btnUnmasteredOnly').classList.toggle('active-mode', filterUnmastered);
+  renderVocabList();
+}
+
+function toggleMastered(topicId, phrase) {
+  const key = `${topicId}_${phrase}`;
+  if (masteredSet.has(key)) {
+    masteredSet.delete(key);
+  } else {
+    masteredSet.add(key);
+  }
+  localStorage.setItem('msHangIeltsMastered', JSON.stringify([...masteredSet]));
+  renderSidebar();
+  renderVocabList();
+}
+
+function escapeAttr(str) {
+  return str.replace(/'/g, "\'").replace(/"/g, '&quot;');
+}
+
+function renderVocabList() {
+  const t = TOPICS[currentTopicIndex];
+  const query = document.getElementById('searchInput').value.trim().toLowerCase();
+  const grid = document.getElementById('vocabGrid');
+
+  grid.className = 'vocab-grid'
+    + (hideMeaning ? ' hide-meaning' : '')
+    + (hideWord ? ' hide-word' : '');
+
+  const filtered = t.vocab.map((item, idx) => ({ item, idx })).filter(({ item }) => {
+    const [phrase, pos, meaning] = item;
+    const isMastered = masteredSet.has(`${t.id}_${phrase}`);
+    if (filterUnmastered && isMastered) return false;
+    if (query && !phrase.toLowerCase().includes(query) && !meaning.toLowerCase().includes(query)) return false;
+    return true;
+  });
+
+  if (filtered.length === 0) {
+    grid.innerHTML = `<div style="text-align:center; padding:40px; background:white; border-radius:18px; border:1.5px dashed #f472b6; color:#7a4b60; font-weight:600;">
+      🌸 Không tìm thấy từ vựng phù hợp (hoặc bạn đã thuộc hết từ trong chủ đề này rồi!).
+    </div>`;
+    return;
+  }
+
+  grid.innerHTML = filtered.map(({ item, idx }) => {
+    const [phrase, pos, meaning, speakingEx, writingEx] = item;
+    const isMastered = masteredSet.has(`${t.id}_${phrase}`);
+    return `
+      <article class="vocab-card ${isMastered ? 'mastered' : ''}">
+        <div class="card-top">
+          <div class="word-heading">
+            <span class="word-index">${idx + 1}</span>
+            <span class="word-phrase">${phrase}</span>
+            <span class="pos-badge">${pos}</span>
+          </div>
+          <div class="card-actions">
+            <button class="audio-btn" onclick="speakUK('${escapeAttr(phrase)}', 0.95)" title="Phát âm chuẩn Anh - Anh">
+              🔊 UK
+            </button>
+            <button class="audio-btn slow-btn" onclick="speakUK('${escapeAttr(phrase)}', 0.65)" title="Nghe đọc chậm">
+              🐢 Chậm
+            </button>
+            <button class="master-btn ${isMastered ? 'is-mastered' : ''}" onclick="toggleMastered(${t.id}, '${escapeAttr(phrase)}')">
+              ${isMastered ? '✅ Đã thuộc' : '⬜ Đánh dấu thuộc'}
+            </button>
+          </div>
+        </div>
+
+        <div class="meaning-box">
+          🇻🇳 <strong>Nghĩa tiếng Việt:</strong> ${meaning}
+        </div>
+
+        <div class="examples-grid">
+          <div class="ex-box ex-speaking">
+            <div class="ex-header">
+              <span class="ex-tag">🎙️ IELTS Speaking 8.0</span>
+              <button class="mini-speak-btn" onclick="speakUK('${escapeAttr(speakingEx)}', 0.95)">🔊 Nghe ví dụ</button>
+            </div>
+            <div>"${speakingEx}"</div>
+          </div>
+
+          <div class="ex-box ex-writing">
+            <div class="ex-header">
+              <span class="ex-tag">✍️ Writing Task 2 (${t.title})</span>
+              <button class="mini-speak-btn" onclick="speakUK('${escapeAttr(writingEx)}', 0.95)">🔊 Nghe ví dụ</button>
+            </div>
+            <div>"${writingEx}"</div>
+          </div>
+        </div>
+      </article>
+    `;
+  }).join('');
+}
+
+// FLASHCARD FEATURE
+function openFlashcards() {
+  fcIndex = 0;
+  fcFlipped = false;
+  document.getElementById('flashcardModal').classList.add('open');
+  renderFlashcard();
+}
+
+function closeFlashcards() {
+  document.getElementById('flashcardModal').classList.remove('open');
+}
+
+function renderFlashcard() {
+  const vocab = TOPICS[currentTopicIndex].vocab;
+  const [phrase, pos, meaning, speakingEx] = vocab[fcIndex];
+  document.getElementById('fcCounter').textContent = `Thẻ ${fcIndex + 1} / ${vocab.length} (Chạm vào thẻ để lật)`;
+  const content = document.getElementById('fcContent');
+  if (!fcFlipped) {
+    content.innerHTML = `
+      <span class="pos-badge" style="margin-bottom:12px; display:inline-block;">${pos}</span>
+      <div style="font-family:'Quicksand',sans-serif; font-size:28px; font-weight:700; color:#be185d;">${phrase}</div>
+      <div style="font-size:13px; color:#7a4b60; margin-top:14px;">👆 Bấm để xem nghĩa & ví dụ</div>
+    `;
+  } else {
+    content.innerHTML = `
+      <div style="font-size:20px; font-weight:700; color:#059669; margin-bottom:10px;">${meaning}</div>
+      <div style="font-size:13.5px; color:#334155; background:#f8fafc; padding:10px 14px; border-radius:12px; line-height:1.5;">
+        <strong>Speaking:</strong> "${speakingEx}"
+      </div>
+    `;
+  }
+}
+
+function flipFlashcard() {
+  fcFlipped = !fcFlipped;
+  renderFlashcard();
+}
+
+function nextFlashcard() {
+  const vocab = TOPICS[currentTopicIndex].vocab;
+  fcIndex = (fcIndex + 1) % vocab.length;
+  fcFlipped = false;
+  renderFlashcard();
+}
+
+function prevFlashcard() {
+  const vocab = TOPICS[currentTopicIndex].vocab;
+  fcIndex = (fcIndex - 1 + vocab.length) % vocab.length;
+  fcFlipped = false;
+  renderFlashcard();
+}
+
+function speakCurrentFlashcard() {
+  const vocab = TOPICS[currentTopicIndex].vocab;
+  speakUK(vocab[fcIndex][0], 0.92);
+}
+
+// QUIZLET-STYLE GAME AT BOTTOM OF EACH TOPIC
+function shuffleArray(arr) {
+  const copy = [...arr];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+function initTopicQuiz() {
+  const t = TOPICS[currentTopicIndex];
+  const allMeanings = TOPICS.flatMap(topic => topic.vocab.map(v => v[2]));
+
+  const questions = shuffleArray(t.vocab).map(v => {
+    const [phrase, pos, correctMeaning] = v;
+    const wrongPool = shuffleArray(allMeanings.filter(m => m !== correctMeaning)).slice(0, 3);
+    const options = shuffleArray([correctMeaning, ...wrongPool]);
+    return {
+      phrase,
+      pos,
+      correctMeaning,
+      options
+    };
+  });
+
+  quizState = {
+    questions,
+    currentQ: 0,
+    topicScore: 0,
+    streak: 0,
+    answered: false,
+    finished: false
+  };
+}
+
+function renderQuiz() {
+  const t = TOPICS[currentTopicIndex];
+  const container = document.getElementById('quizSection');
+
+  if (quizState.finished) {
+    const maxScore = quizState.questions.length * 10;
+    container.innerHTML = `
+      <div class="quiz-header">
+        <div class="quiz-title">🎮 Quizlet Mini-Game: ${t.title}</div>
+        <div class="score-board">
+          <span class="score-pill">🏆 Điểm bài này: ${quizState.topicScore} / ${maxScore}</span>
+        </div>
+      </div>
+      <div class="quiz-question-box">
+        <div style="font-size:46px; margin-bottom:10px;">🎉🌸🏆</div>
+        <h3 style="font-family:'Quicksand',sans-serif; font-size:24px; color:#be185d; margin-bottom:8px;">
+          Xuất sắc! Bạn đã hoàn thành bài kiểm tra ${t.unit}!
+        </h3>
+        <p style="color:#7a4b60; font-size:15px; margin-bottom:18px;">
+          Điểm đạt được trong chủ đề này: <strong>+${quizState.topicScore} điểm</strong> • Tổng điểm tích lũy: <strong>${totalQuizPoints} điểm</strong>
+        </p>
+        <button class="next-q-btn" onclick="restartQuiz()">🔄 Chơi lại để luyện phản xạ</button>
+      </div>
+    `;
+    return;
+  }
+
+  const q = quizState.questions[quizState.currentQ];
+  const letters = ['A', 'B', 'C', 'D'];
+
+  container.innerHTML = `
+    <div class="quiz-header">
+      <div>
+        <div class="quiz-title">🎮 Quizlet Game: Kiểm tra phản xạ nghĩa từ vựng</div>
+        <div style="font-size:13px; color:#7a4b60; margin-top:2px;">
+          Chọn nghĩa tiếng Việt đúng nhất (+10 điểm mỗi câu đúng, +5 điểm bonus chuỗi đúng liên tiếp!)
+        </div>
+      </div>
+      <div class="score-board">
+        <span class="streak-pill">🔥 Chuỗi đúng: ${quizState.streak}</span>
+        <span class="score-pill">⭐ Điểm Topic: ${quizState.topicScore}</span>
+      </div>
+    </div>
+
+    <div class="quiz-question-box">
+      <div class="quiz-prompt-label">Câu hỏi ${quizState.currentQ + 1} / ${quizState.questions.length} • ${q.pos}</div>
+      <div class="quiz-word">${q.phrase}</div>
+      <button class="audio-btn" onclick="speakUK('${escapeAttr(q.phrase)}', 0.92)" style="margin-top:4px;">
+        🔊 Nghe phát âm UK
+      </button>
+    </div>
+
+    <div class="quiz-options">
+      ${q.options.map((opt, i) => `
+        <button class="quiz-opt-btn" id="qopt_${i}" onclick="submitQuizAnswer(${i})">
+          <span class="opt-letter">${letters[i]}</span>
+          <span>${opt}</span>
+        </button>
+      `).join('')}
+    </div>
+
+    <div class="quiz-footer">
+      <div id="quizFeedback" style="font-weight:700; font-size:14.5px;"></div>
+      <div style="display:flex; gap:10px;">
+        <button class="tool-btn" onclick="restartQuiz()">🔄 Làm lại từ đầu</button>
+        <button class="next-q-btn" id="nextQBtn" style="display:none;" onclick="nextQuizQuestion()">
+          ${quizState.currentQ + 1 < quizState.questions.length ? 'Câu tiếp theo ➡' : 'Xem kết quả 🏆'}
+        </button>
+      </div>
+    </div>
+  `;
+}
+
+function submitQuizAnswer(selectedIdx) {
+  if (quizState.answered) return;
+  quizState.answered = true;
+
+  const q = quizState.questions[quizState.currentQ];
+  const chosen = q.options[selectedIdx];
+  const isCorrect = chosen === q.correctMeaning;
+
+  q.options.forEach((opt, idx) => {
+    const btn = document.getElementById(`qopt_${idx}`);
+    btn.disabled = true;
+    if (opt === q.correctMeaning) {
+      btn.classList.add('correct');
+    } else if (idx === selectedIdx && !isCorrect) {
+      btn.classList.add('wrong');
+    }
+  });
+
+  const fb = document.getElementById('quizFeedback');
+  if (isCorrect) {
+    quizState.streak += 1;
+    const bonus = quizState.streak >= 3 ? 5 : 0;
+    const earned = 10 + bonus;
+    quizState.topicScore += earned;
+    totalQuizPoints += earned;
+    localStorage.setItem('msHangIeltsPoints', totalQuizPoints.toString());
+    updateGlobalStats();
+    fb.style.color = '#059669';
+    fb.textContent = bonus > 0
+      ? `🎉 Chính xác! +${earned} điểm (bao gồm +5 điểm Streak 🔥)`
+      : `✅ Chính xác! +10 điểm`;
+    speakUK(q.phrase, 0.95);
+  } else {
+    quizState.streak = 0;
+    fb.style.color = '#dc2626';
+    fb.textContent = `❌ Chưa đúng rồi! Đáp án đúng là: "${q.correctMeaning}"`;
+  }
+
+  document.querySelector('.streak-pill').textContent = `🔥 Chuỗi đúng: ${quizState.streak}`;
+  document.querySelector('.score-pill').textContent = `⭐ Điểm Topic: ${quizState.topicScore}`;
+  document.getElementById('nextQBtn').style.display = 'inline-block';
+}
+
+function nextQuizQuestion() {
+  if (quizState.currentQ + 1 < quizState.questions.length) {
+    quizState.currentQ += 1;
+    quizState.answered = false;
+    renderQuiz();
+  } else {
+    quizState.finished = true;
+    renderQuiz();
+  }
+}
+
+function restartQuiz() {
+  initTopicQuiz();
+  renderQuiz();
+}
+
+function renderAll() {
+  renderSidebar();
+  renderHero();
+  renderVocabList();
+  renderQuiz();
+}
+
+// Initialize
+initTopicQuiz();
+renderAll();
+</script>
+</body>
+</html>
